@@ -1,0 +1,52 @@
+name: Server Deployment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+      - staging
+      - agent
+      - main
+
+jobs:
+  deployment:
+    name: Deploy to ${{ github.ref_name }} server
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Test SSH connection
+        run: |
+          ssh -i ~/.ssh/id_rsa -o BatchMode=yes \
+            ${{ vars.SSH_USER }}@${{ secrets.SSH_HOST }} "echo SSH OK"
+
+      - name: Deploy application
+        run: |
+          ssh -i ~/.ssh/id_rsa ${{ vars.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            set -e
+            cd ${{ vars.WORK_DIR }}
+
+            export NVM_DIR="\$HOME/.nvm"
+            [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh"
+
+            git fetch origin
+            git checkout ${{ github.ref_name }}
+            git pull origin ${{ github.ref_name }}
+
+            npm ci
+            npm run build
+          EOF
+
+      - name: Cleanup SSH
+        run: rm -rf ~/.ssh
