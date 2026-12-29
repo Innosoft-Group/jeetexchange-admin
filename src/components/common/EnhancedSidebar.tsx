@@ -639,7 +639,7 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
       >
         {/* Sidebar header */}
         <div className="flex w-[150px] items-center bg-header p-4 pl-6">
-          <img src={`${imagekit}/logowin365.png`} alt="" />
+          <img src="/images/jeetexchange-logo.png" alt="" />
 
           {/* Toggle button - desktop only */}
           {/* <Button

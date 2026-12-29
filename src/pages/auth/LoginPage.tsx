@@ -26,7 +26,6 @@ export const isAgentRole = (role: string | undefined | null) => {
 type LoginFormData = z.infer<typeof loginSchema>;
 const agentUrl = import.meta.env.VITE_AGENT_URL;
 const adminUrl = import.meta.env.VITE_ADMIN_URL;
-const imagekit = import.meta.env.VITE_IMAGEKIT_URL;
 
 type MfaLoginResponse = Exclude<LoginResponse, { accessToken: string }>;
 const isMfaLoginResponse = (res: LoginResponse): res is MfaLoginResponse =>
@@ -148,11 +147,9 @@ function Login() {
           <div className="pointer-events-none absolute -bottom-20 -left-16 w-56 h-56 rounded-full bg-[#2E70E8]/20 blur-3xl" />
 
           <div className="relative flex flex-col items-center mb-8">
-            {imagekit && (
-              <div className="mb-6 animate-float-y drop-shadow-[0_8px_20px_rgba(234,173,7,0.45)]">
-                <img src={`${imagekit}/logowin365.png`} alt="Logo" className="w-40" />
-              </div>
-            )}
+            <div className="mb-6 animate-float-y drop-shadow-[0_8px_20px_rgba(234,173,7,0.45)]">
+              <img src="/images/jeetexchange-logo.png" alt="Logo" className="w-40" />
+            </div>
             <h2 className="text-[26px] font-bold tracking-tight bg-gradient-to-r from-[#FFD976] via-[#F5A9C9] to-[#8FC1FF] bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x">
               Welcome Back
             </h2>
