@@ -16,18 +16,18 @@ import {
   BetSetting,
   BussinessReports,
   CasinoBetList,
-  CasinoControl,
+  // CasinoControl,
   CasinoDetail,
   CasinoPlByDownline,
   CasinoPlByPlayer,
-  CategoryControl,
+  // CategoryControl,
   ContentManagement,
   DashboardPage,
   EventManagement,
   Fixtures,
   Export,
-  FilteredGames,
-  GameControl,
+  // FilteredGames,
+  // GameControl,
   Login,
   NotFoundPage,
   NotificationManagement,
@@ -35,7 +35,7 @@ import {
   PlByEvent,
   PlByPlayer,
   PlDownline,
-  ProviderControl,
+  // ProviderControl,
   Setting,
   GeneralSettings,
   SubUsers,
@@ -218,15 +218,15 @@ export function App() {
               <Route path="/fixtures" element={ownerOnly(<Fixtures />)} />
               <Route path="/bet-setting" element={ownerOnly(<BetSetting />)} />
             </Route>
-            {/* Casino management */}
-            <Route element={<ModuleRoute moduleName="CasinoControl" />}>
+            {/* Casino management (disabled for now) */}
+            {/* <Route element={<ModuleRoute moduleName="CasinoControl" />}>
               <Route path="/casino-management" element={ownerOnly(<CasinoControl />)}>
                 <Route index element={<CategoryControl />} />
                 <Route path="provider" element={<ProviderControl />} />
                 <Route path="game" element={<GameControl />} />
               </Route>
               <Route path="/casino-management/games" element={ownerOnly(<FilteredGames />)} />
-            </Route>
+            </Route> */}
             {/* Content Management */}
             <Route element={<ModuleRoute moduleName="ContentManagement" />}>
               <Route path="/content-management" element={ownerOnly(<ContentManagement />)}>

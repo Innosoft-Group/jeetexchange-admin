@@ -375,7 +375,7 @@ function DashboardPage() {
               />
 
               <Dropdown
-                filterOptions={['All', 'Cricket', 'Soccer', 'Tennis']}
+                filterOptions={['All', 'Cricket' /* , 'Soccer', 'Tennis' */]}
                 onFilterChange={(filter) => {
                   setSport(filter);
                 }}

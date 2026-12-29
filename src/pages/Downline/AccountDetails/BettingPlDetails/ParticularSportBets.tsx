@@ -276,7 +276,7 @@ const ParticularSportBets = ({
       </div> */}
       <div className="mb-6  gap-4 flex-wrap hidden">
         <Dropdown
-          filterOptions={['Cricket', 'Soccer', 'Tennis']}
+          filterOptions={['Cricket' /* , 'Soccer', 'Tennis' */]}
           onFilterChange={(filter) => {
             setSport(filter);
             resetPage();

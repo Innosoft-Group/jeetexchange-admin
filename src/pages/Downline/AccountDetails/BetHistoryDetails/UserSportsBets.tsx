@@ -283,7 +283,7 @@ const UserSportsBets = ({ selectedMarket }: { selectedMarket?: SelectedMarketPro
       </div> */}
       <div className="mb-6 flex gap-4 flex-wrap">
         <Dropdown
-          filterOptions={['Cricket', 'Soccer', 'Tennis']}
+          filterOptions={['Cricket' /* , 'Soccer', 'Tennis' */]}
           onFilterChange={(filter) => {
             setSport(filter);
             resetPage();

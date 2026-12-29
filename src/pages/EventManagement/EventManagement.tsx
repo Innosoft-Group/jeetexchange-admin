@@ -442,7 +442,7 @@ const EventManagement = () => {
           </div>
 
           <Dropdown
-            filterOptions={['Cricket', 'Soccer', 'Tennis']}
+            filterOptions={['Cricket' /* , 'Soccer', 'Tennis' */]}
             onFilterChange={(filter) => {
               setSport(filter);
               resetPage();

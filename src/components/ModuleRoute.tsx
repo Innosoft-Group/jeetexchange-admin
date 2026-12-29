@@ -20,7 +20,7 @@ const getRoutePriority = (userRoleId: number) => [
   { permissionKey: 'MyReport', href: '/bet-list' },
   { permissionKey: 'EventManagement', href: '/event-management' },
   { permissionKey: 'BetControl', href: '/bet-control' },
-  { permissionKey: 'CasinoControl', href: '/casino-management' },
+  // { permissionKey: 'CasinoControl', href: '/casino-management' },
   { permissionKey: 'Transaction', href: '/requests' },
   { permissionKey: 'ContentManagement', href: '/content-management' },
   { permissionKey: 'Bonus', href: '/bonus/policy-management' },

@@ -83,7 +83,7 @@ const InPlay = () => {
           {/* Filter */}
           <div className="w-full sm:w-auto">
             <Dropdown
-              filterOptions={['All', 'Cricket', 'Soccer', 'Tennis']}
+              filterOptions={['All', 'Cricket' /* , 'Soccer', 'Tennis' */]}
               onFilterChange={(filter) => setSportFilter(filter)}
               title="Sport"
             />

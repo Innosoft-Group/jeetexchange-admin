@@ -351,15 +351,16 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
       ],
     },
 
-    {
-      id: 6,
-      name: 'Casino Control',
-      icon: Mail,
-      href: '/casino-management',
-      permissionKey: 'CasinoControl',
+    // Casino Control disabled - re-enable together with its routes in App.tsx
+    // {
+    // id: 6,
+    // name: 'Casino Control',
+    // icon: Mail,
+    // href: '/casino-management',
+    // permissionKey: 'CasinoControl',
 
-      img: `${imagekit}/sidebar/casino.svg`,
-    },
+    // img: `${imagekit}/sidebar/casino.svg`,
+    // },
 
     {
       id: 7,

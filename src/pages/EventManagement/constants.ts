@@ -4,7 +4,7 @@ export const CHECKBOX_CLASS =
   "w-5 h-5 appearance-none border rounded cursor-pointer checked:bg-green2 checked:border-green-600 focus:ring-2 focus:ring-green2 focus:outline-none transition-all relative checked:after:content-['✓'] checked:after:text-white checked:after:text-sm checked:after:absolute checked:after:left-1/2 checked:after:top-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2 checked:after:font-bold disabled:cursor-not-allowed";
 
 // Fixtures
-export const FIXTURE_SPORT_OPTIONS = ['Cricket', 'Soccer', 'Tennis'];
+export const FIXTURE_SPORT_OPTIONS = ['Cricket' /* , 'Soccer', 'Tennis' */];
 
 // Statuses shown in the Status filter dropdown
 export const FIXTURE_STATUS_VALUES = ['Active', 'Inactive'];

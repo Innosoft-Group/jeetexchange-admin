@@ -31,14 +31,14 @@ const TransactionCode = () => {
       transactionPassword: 'Your transaction password is',
       passwordReminder:
         'Please remember this transaction password. All transactions on the website will now require this password. Do not share it with anyone.',
-      thanksTeam: 'Thank you, Team Win365',
+      thanksTeam: 'Thank you, Team JeetExchange',
     },
     hi: {
       successMessage: 'Success! आपका पासवर्ड सफलतापूर्वक अपडेट हो गया है।',
       transactionPassword: 'आपका लेनदेन पासवर्ड है',
       passwordReminder:
         'कृपया इस लेनदेन पासवर्ड को याद रखें। अब से वेबसाइट पर सभी लेनदेन केवल इसी पासवर्ड के माध्यम से किए जा सकते हैं। इस पासवर्ड को किसी के साथ साझा न करें।',
-      thanksTeam: 'धन्यवाद, टीम Win365',
+      thanksTeam: 'धन्यवाद, टीम JeetExchange',
     },
   };
 
