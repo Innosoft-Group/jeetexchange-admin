@@ -323,12 +323,12 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
 
       children: [
         { id: 1, name: 'Bet List', href: '/bet-list' },
-        { id: 2, name: 'Casino Bet List', href: '/casino-bet-list' },
+        // { id: 2, name: 'Casino Bet List', href: '/casino-bet-list' },
         { id: 3, name: 'P/L Report By Downline', href: '/pl-by-downline' },
         { id: 4, name: 'P/L Report By Event', href: '/pl-by-event' },
         { id: 5, name: 'P/L Report By Player', href: '/pl-by-player' },
-        { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
-        { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
+        // { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
+        // { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
         { id: 8, name: 'Business Report', href: '/business-reports' },
         // { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
         // {
@@ -513,12 +513,12 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
       img: `${imagekit}/sidebar/myreport.svg`,
       children: [
         { id: 1, name: 'Bet List', href: '/bet-list' },
-        { id: 2, name: 'Casino Bet List', href: '/casino-bet-list' },
+        // { id: 2, name: 'Casino Bet List', href: '/casino-bet-list' },
         { id: 3, name: 'P/L Report By Downline', href: '/pl-by-downline' },
         { id: 4, name: 'P/L Report By Event', href: '/pl-by-event' },
         { id: 5, name: 'P/L Report By Player', href: '/pl-by-player' },
-        { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
-        { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
+        // { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
+        // { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
         { id: 8, name: 'Business Report', href: '/business-reports' },
         // { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
         // {

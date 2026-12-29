@@ -15,11 +15,11 @@ import {
   BetList,
   BetSetting,
   BussinessReports,
-  CasinoBetList,
+  // CasinoBetList,
   // CasinoControl,
-  CasinoDetail,
-  CasinoPlByDownline,
-  CasinoPlByPlayer,
+  // CasinoDetail,
+  // CasinoPlByDownline,
+  // CasinoPlByPlayer,
   // CategoryControl,
   ContentManagement,
   DashboardPage,
@@ -161,14 +161,14 @@ export function App() {
                 }
               />
 
-              <Route
+              {/* <Route
                 path="casino-detail"
                 element={
                   <ModuleRoute moduleName="Users" requiredAccess={['read', 'detailedView']}>
                     <CasinoDetail />
                   </ModuleRoute>
                 }
-              />
+              /> */}
 
               <Route
                 path="transaction-history"
@@ -275,12 +275,12 @@ export function App() {
             {/* Reports Routes */}
             <Route element={<ModuleRoute moduleName="MyReport" />}>
               <Route path="/bet-list" element={<BetList />} />
-              <Route path="/casino-bet-list" element={<CasinoBetList />} />
+              {/* <Route path="/casino-bet-list" element={<CasinoBetList />} /> */}
               <Route path="/pl-by-downline" element={<PlDownline />} />
               <Route path="/pl-by-player" element={<PlByPlayer />} />
               <Route path="/pl-by-event" element={<PlByEvent />} />
-              <Route path="/casinopl-by-player" element={<CasinoPlByPlayer />} />
-              <Route path="/casinopl-by-downline" element={<CasinoPlByDownline />} />
+              {/* <Route path="/casinopl-by-player" element={<CasinoPlByPlayer />} /> */}
+              {/* <Route path="/casinopl-by-downline" element={<CasinoPlByDownline />} /> */}
               {/* activity logs */}
               <Route path="/business-reports" element={<BussinessReports />} />
               {/* <Route path="/party-win-loss" element={<PartyWinLose />} /> */}

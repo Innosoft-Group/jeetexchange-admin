@@ -40,10 +40,10 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
   const createUser = Number(id) === Number(userId);
   const loggedInRoleName = useSelector((state: RootState) => state?.user?.data?.username);
   const user = useSelector((state: RootState) => state.user);
-  const { isOwner, isDownlineUser: isAgent } = useRoleCheck();
+  const { isOwner /* , isDownlineUser: isAgent */ } = useRoleCheck();
   const partnership = user?.data?.partnership ?? 1;
-  const casinoPartnership = user?.data?.casinoPartnership ?? partnership;
-  const parentCommission = user?.data?.parentCommision ?? 0;
+  // const casinoPartnership = user?.data?.casinoPartnership ?? partnership;
+  // const parentCommission = user?.data?.parentCommision ?? 0;
   // Form setup
   const [passwordRevealTrigger, setPasswordRevealTrigger] = useState<number | undefined>(undefined);
   const {
@@ -57,7 +57,7 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
     resolver: zodResolver(
       addMemberSchema({
         minPartnership: partnership,
-        minCasinoPartnership: casinoPartnership,
+        // minCasinoPartnership: casinoPartnership,
         isOwner,
         createUser,
       })
@@ -67,9 +67,9 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
       mobile: '',
       password: '',
       partnership: createUser ? 100 : undefined,
-      casinoPartnership: createUser ? 100 : undefined,
+      // casinoPartnership: createUser ? 100 : undefined,
       creditLimit: undefined,
-      commission: isAgent ? parentCommission : 0,
+      // commission: isAgent ? parentCommission : 0,
       // transactionCode: '',
     },
     mode: 'onChange',
@@ -91,26 +91,26 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
       placeholder: 'Enter Password',
     },
     {
-      label: `Sports Partnership ${createUser ? '' : `(can not be less than ${partnership})`} `,
+      label: `Partnership ${createUser ? '' : `(can not be less than ${partnership})`} `,
       type: 'number',
       name: 'partnership',
       placeholder: 'Enter Partnership %',
       disable: createUser,
     },
-    {
-      label: `Casino Partnership ${createUser ? '' : `(can not be less than ${casinoPartnership})`} `,
-      type: 'number',
-      name: 'casinoPartnership',
-      placeholder: 'Enter Partnership %',
-      disable: createUser,
-    },
-    {
-      label: 'Commission (0 - 100)',
-      type: 'number',
-      name: 'commission',
-      placeholder: 'Enter Commission %',
-      disable: isAgent,
-    },
+    // {
+    //   label: `Casino Partnership ${createUser ? '' : `(can not be less than ${casinoPartnership})`} `,
+    //   type: 'number',
+    //   name: 'casinoPartnership',
+    //   placeholder: 'Enter Partnership %',
+    //   disable: createUser,
+    // },
+    // {
+    //   label: 'Commission (0 - 100)',
+    //   type: 'number',
+    //   name: 'commission',
+    //   placeholder: 'Enter Commission %',
+    //   disable: isAgent,
+    // },
     {
       label: 'Deposit Amount',
       name: 'creditLimit',
@@ -156,9 +156,9 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
         roleId: Number(id),
         fromAccount: loggedInRoleName || 'ADMIN',
         partnership: createUser ? 100 : Number(data.partnership),
-        casinoPartnership: createUser ? 100 : Number(data.casinoPartnership),
+        // casinoPartnership: createUser ? 100 : Number(data.casinoPartnership),
         creditLimit: data.creditLimit,
-        commission: isAgent ? parentCommission : Number(data.commission),
+        // commission: isAgent ? parentCommission : Number(data.commission),
 
         // transactionCode: data.transactionCode,
       }).unwrap();

@@ -61,7 +61,7 @@ export const badgeConfig: Record<string, { code: string; bg: string }> = {
 // Sports hidden in the Sport Permission modal while only Cricket is live.
 // Keep them in initialSports: the modal submits the full list, so removing them there
 // would drop the user's saved permission for these sports.
-export const HIDDEN_SPORTS: string[] = ['Soccer', 'Tennis'];
+export const HIDDEN_SPORTS: string[] = ['Soccer', 'Tennis', 'Casino'];
 
 export const initialSports: Sport[] = [
   { id: 1, name: 'Cricket', active: true },
@@ -219,7 +219,7 @@ export const Sports: TabItem[] = [
 
 export const EventTabs: TabItem[] = [
   { label: 'Sports', id: 'Sports' },
-  { label: 'Casino', id: 'Casino' },
+  // { label: 'Casino', id: 'Casino' },
 ];
 
 export const SportsTabs: TabItem[] = [

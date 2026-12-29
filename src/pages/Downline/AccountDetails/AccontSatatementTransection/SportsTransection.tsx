@@ -221,7 +221,7 @@ const SportsTransection = () => {
         </div>
 
         <Dropdown
-          filterOptions={['All', 'Sports', 'Casino']}
+          filterOptions={['All', 'Sports' /* , 'Casino' */]}
           onFilterChange={(filter) => {
             setStatus(filter);
             resetPage();
