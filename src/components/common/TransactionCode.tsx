@@ -45,7 +45,7 @@ const TransactionCode = () => {
   return (
     <>
       <header className="h-20 bg-[#072C50] flex justify-between items-center p-5">
-        <img src={`${imagekit}/logowin365.png`} className="w-[255px]" alt="" />
+        <img src="/images/jeetexchange-logo.png" className="w-[255px]" alt="" />
         <Button onClick={() => handleClick()} className="text-white font-bold gap-2">
           <ArrowLeft size={18} /> Back
         </Button>
