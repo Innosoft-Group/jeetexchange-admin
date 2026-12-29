@@ -31,7 +31,7 @@ import {
   Login,
   NotFoundPage,
   NotificationManagement,
-  PartyWinLose,
+  // PartyWinLose,
   PlByEvent,
   PlByPlayer,
   PlDownline,
@@ -45,7 +45,7 @@ import {
   UserAccountStatement,
   UserBetHistory,
   UserBettingPL,
-  UserPartyWinLose,
+  // UserPartyWinLose,
   RoleWiseAccountStatement,
   BonusStatement,
   PolicyManagement,
@@ -186,14 +186,14 @@ export function App() {
                   </ModuleRoute>
                 }
               />
-              <Route
+              {/* <Route
                 path="party-win-loss"
                 element={
                   <ModuleRoute moduleName="Users" requiredAccess={['read', 'detailedView']}>
                     <UserPartyWinLose />
                   </ModuleRoute>
                 }
-              />
+              /> */}
             </Route>
             {/* Match Odds Commission */}
             <Route element={<ModuleRoute moduleName="Commission" />}>
@@ -283,7 +283,7 @@ export function App() {
               <Route path="/casinopl-by-downline" element={<CasinoPlByDownline />} />
               {/* activity logs */}
               <Route path="/business-reports" element={<BussinessReports />} />
-              <Route path="/party-win-loss" element={<PartyWinLose />} />
+              {/* <Route path="/party-win-loss" element={<PartyWinLose />} /> */}
             </Route>
             <Route
               path="/activity-logs"

@@ -5,16 +5,29 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 
 ## Current status
 
-| Area                                                               | Status   | Notes                                 |
-| ------------------------------------------------------------------ | -------- | ------------------------------------- |
-| Cricket                                                            | Enabled  | Only live sport                       |
-| Soccer, Tennis                                                     | Disabled | Options commented out                 |
-| Casino Control                                                     | Disabled | Sidebar item and routes commented out |
-| Casino reports, casino tabs in user details, casino dashboard card | Enabled  | Not part of the Casino Control change |
+| Area                                                               | Status   | Notes                                     |
+| ------------------------------------------------------------------ | -------- | ----------------------------------------- |
+| Cricket                                                            | Enabled  | Only live sport                           |
+| Soccer, Tennis                                                     | Disabled | Options commented out                     |
+| Casino Control                                                     | Disabled | Sidebar item and routes commented out     |
+| Casino reports, casino tabs in user details, casino dashboard card | Enabled  | Not part of the Casino Control change     |
+| Party Win Loss                                                     | Disabled | Report and user details tab commented out |
 
 ## Change log
 
 ### 2026-12-29
+
+**Live scorecard resizes to fit its content**
+
+- New hook `src/hooks/useScorecardAutoHeight.ts`, used by `src/components/common/EventMediaFrame.tsx` on the Sport Analysis event page.
+- If the scorecard provider doesn't report a height, the old fixed height and arrow button are used.
+
+**Party Win Loss disabled**
+
+- Sidebar item under My Reports: `src/components/common/EnhancedSidebar.tsx` (two places)
+- `/party-win-loss` route, user details route and imports: `src/App.tsx`
+- User details tab: `src/pages/Downline/AccountDetails/AccountDetails.tsx`
+- Page, hook and API files are kept.
 
 **Soccer and Tennis options disabled (Cricket only)**
 
@@ -46,3 +59,4 @@ The Sport Permission modal hides these sports through `HIDDEN_SPORTS` in `src/ut
 
 - **A sport:** uncomment it in the files above and remove it from `HIDDEN_SPORTS`.
 - **Casino Control:** uncomment the code in the four files listed under "Casino Control disabled".
+- **Party Win Loss:** uncomment the code in the three files listed under "Party Win Loss disabled".

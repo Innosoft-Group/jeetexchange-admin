@@ -330,7 +330,7 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
         { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
         { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
         { id: 8, name: 'Business Report', href: '/business-reports' },
-        { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
+        // { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
         // {
         //   name: 'Inactive Members',
         //   href: '/inactive-members',
@@ -520,7 +520,7 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
         { id: 6, name: 'P/L Report By Casino Downline', href: '/casinopl-by-downline' },
         { id: 7, name: 'P/L Report By Casino Players', href: '/casinopl-by-player' },
         { id: 8, name: 'Business Report', href: '/business-reports' },
-        { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
+        // { id: 9, name: 'Party Win Loss', href: '/party-win-loss' },
         // {
         //   name: 'Inactive Members',
         //   href: '/inactive-members',
