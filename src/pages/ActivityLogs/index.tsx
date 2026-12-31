@@ -24,7 +24,6 @@ const ActivityLogs = () => {
   const [summary] = useLocalStorage<AccountSummaryres | undefined>('accountSummary', undefined);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [visibleRows, setVisibleRows] = useState<Record<string, boolean>>({});
   const { data, isLoading, isError, refetch } = useGetActivityLogsQuery({
     fromDate: appliedRange?.from?.toISOString(),
     toDate: appliedRange?.to?.toISOString(),
@@ -32,12 +31,6 @@ const ActivityLogs = () => {
     limit: pageSize,
   });
   const totalItems = Number(data?.pagination?.totalItems);
-  const toggleVisibility = (rowId: string): void => {
-    setVisibleRows((prev) => ({
-      ...prev,
-      [rowId]: !prev[rowId],
-    }));
-  };
   const maskValue = (value?: string): string => {
     return value ? '*****' : '';
   };
@@ -46,7 +39,9 @@ const ActivityLogs = () => {
     {
       id: 'sno',
       header: 'S. No.',
-      cell: ({ row }) => <div className=" text-dark-gray2">{(currentPage - 1) * pageSize + row.index + 1}</div>,
+      cell: ({ row }) => (
+        <div className=" text-dark-gray2">{(currentPage - 1) * pageSize + row.index + 1}</div>
+      ),
     },
     {
       accessorKey: 'dateTime',
@@ -103,50 +98,30 @@ const ActivityLogs = () => {
       accessorKey: 'isp',
       header: 'ISP',
       cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
-
-        return (
-          <div className="text-sm text-dark-gray2">
-            {isVisible ? row.original.isp : maskValue(row.original.isp || '-')}
-          </div>
-        );
+        return <div className="text-sm text-dark-gray2">{maskValue(row.original.isp || '-')}</div>;
       },
     },
     {
       accessorKey: 'location',
       header: 'City / State / Country',
       cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
         const { city, state, country } = row.original;
 
         const locationText = [city, state, country].filter(Boolean).join(' / ');
 
-        return (
-          <div className="text-sm text-dark-gray2">
-            {isVisible ? locationText || '-' : maskValue(locationText || '-')}
-          </div>
-        );
+        return <div className="text-sm text-dark-gray2">{maskValue(locationText || '-')}</div>;
       },
     },
     {
       id: 'actions',
       header: 'Action',
-      cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
-
+      cell: () => {
         return (
           <div className="flex justify-center">
-            {isVisible ? (
-              <reactIcons.eye
-                className="h-5 w-5 cursor-pointer text-primary"
-                onClick={() => toggleVisibility(row.id)}
-              />
-            ) : (
-              <reactIcons.eyeof
-                className="h-5 w-5 cursor-pointer text-dark-gray2-500 hover:text-primary"
-                onClick={() => toggleVisibility(row.id)}
-              />
-            )}
+            <reactIcons.eyeof
+              aria-disabled="true"
+              className="h-5 w-5 cursor-not-allowed text-dark-gray2-500 opacity-50"
+            />
           </div>
         );
       },

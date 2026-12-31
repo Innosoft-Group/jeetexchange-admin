@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { reactIcons } from '@/utils/icons';
 import { useParams } from 'react-router-dom';
-import { Check, Lock, Pencil, X } from 'lucide-react';
-import { useGetAccountSummaryQuery, useUpdateCommissionMutation } from '@/store/api/DownlineApi';
-import {
-  formatNumberWithCommas,
-  getErrorMessage,
-  getRoleBadge,
-  showToastMessage,
-  useRoleIds,
-} from '@/utils';
+import { Lock, X } from 'lucide-react';
+import { useGetAccountSummaryQuery } from '@/store/api/DownlineApi';
+import { formatNumberWithCommas, getRoleBadge, useRoleIds } from '@/utils';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { AccountSummaryres, SelectedUser } from '@/types';
@@ -17,7 +11,6 @@ import ChangePassword from '../Modal/PasswordChange';
 import { Modal } from '@/components/common/Modal';
 import { useLocalStorage } from '@/hooks';
 import { usePermissions } from '@/context/PermissionContext';
-import { useRoleCheck } from '@/hooks/useRoleCheck';
 
 type UserTagProps = {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
@@ -106,35 +99,6 @@ const AccountSummary = () => {
   const closeModal = () => setActiveModal(null);
   const { hasModuleAccess } = usePermissions();
   const canUpdate = hasModuleAccess('Users', 'update');
-  const { isOwner, isAdmin } = useRoleCheck();
-
-  const [isEditingCommission, setIsEditingCommission] = useState(false);
-  const [commissionInput, setCommissionInput] = useState('');
-  const [updateCommission, { isLoading: isUpdatingCommission }] = useUpdateCommissionMutation();
-
-  const startEditCommission = () => {
-    setCommissionInput(String(summary?.parentCommision ?? 0));
-    setIsEditingCommission(true);
-  };
-
-  const saveCommission = async () => {
-    const value = Number(commissionInput);
-    if (commissionInput.trim() === '' || Number.isNaN(value) || value < 0 || value > 100) {
-      showToastMessage('error', 'Commission must be between 0 and 100.');
-      return;
-    }
-    try {
-      const res = await updateCommission({
-        userId: memberid ?? '',
-        parentCommision: value,
-      }).unwrap();
-      showToastMessage('success', res?.message || 'Commission updated successfully.');
-      setIsEditingCommission(false);
-    } catch (error) {
-      showToastMessage('error', getErrorMessage(error));
-    }
-  };
-
   const profileData = {
     fullName: [summary?.firstname, summary?.lastname].filter(Boolean).join(' ') || '--',
     email: summary?.email ?? '--',
@@ -164,18 +128,6 @@ const AccountSummary = () => {
       : formFields.filter((field) => ['phoneNumber', 'domain'].includes(field.id));
 
   const upline = summary?.upline?.roleId === role?.id;
-
-  const uplineArr = uplineId?.split('.');
-  const showChangePasswordButton = uplineArr
-    ? uplineArr?.[uplineArr?.length - 2] === user?.data?.upline
-    : false;
-
-  // Owner and admin can edit commission, but only of their direct users
-  const isDirectUser =
-    showChangePasswordButton ||
-    uplineArr?.slice(0, -1).join('.') === user?.data?.upline ||
-    (!!summary?.upline?.id && String(summary.upline.id) === String(user?.data?.id));
-  const canEditCommission = (isOwner || isAdmin) && isDirectUser;
 
   const uplineEntries = summary?.uplineMap ? Object.entries(summary.uplineMap) : [];
   type UplineRole = 'ADMIN' | 'MASTER' | 'USER';
@@ -365,67 +317,6 @@ const AccountSummary = () => {
                 </div>
               </div>
             ))}
-
-            {/* Commission */}
-            <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
-              <label className="font-medium md:w-40 flex-shrink-0 px-2 sm:px-5 text-xs sm:text-sm">
-                Commission (%)
-              </label>
-
-              <div className="w-full px-3 sm:px-4 py-2 bg-green/10 border border-green rounded-xl flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-                {isEditingCommission ? (
-                  <input
-                    type="number"
-                    min={0}
-                    max={100}
-                    step="any"
-                    autoFocus
-                    value={commissionInput}
-                    onChange={(e) => setCommissionInput(e.target.value)}
-                    onWheel={(e) => e.currentTarget.blur()}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') saveCommission();
-                      if (e.key === 'Escape') setIsEditingCommission(false);
-                    }}
-                    className="no-spinner w-full sm:max-w-[160px] rounded-lg border border-green bg-white px-3 py-1.5 outline-none focus:ring-1 focus:ring-green"
-                  />
-                ) : (
-                  <span className="py-0.5">{summary?.parentCommision ?? 0}</span>
-                )}
-
-                {canEditCommission &&
-                  (isEditingCommission ? (
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={saveCommission}
-                        disabled={isUpdatingCommission}
-                        className="bg-green px-3 py-2 rounded-lg text-white text-xs sm:text-sm flex items-center gap-1 disabled:opacity-60"
-                      >
-                        <Check className="w-4 h-4" />
-                        {isUpdatingCommission ? 'Saving...' : 'Save'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsEditingCommission(false)}
-                        disabled={isUpdatingCommission}
-                        className="border border-green px-3 py-2 rounded-lg text-xs sm:text-sm"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={startEditCommission}
-                      className="bg-green px-3 py-2 rounded-lg text-white text-xs sm:text-sm flex items-center justify-center gap-1 w-full sm:w-auto"
-                    >
-                      <Pencil className="w-4 h-4" />
-                      Edit Commission
-                    </button>
-                  ))}
-              </div>
-            </div>
 
             {/* Password */}
             <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
