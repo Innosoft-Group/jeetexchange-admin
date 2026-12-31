@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { type RootState } from '@/store';
-import Cookies from 'js-cookie';
+import { getStoredToken, removeStoredToken } from '@/utils/authToken';
 import { DW_AUTO_REFRESH_STORAGE_KEY } from '@/utils/storageKeys';
 
 const baseQuery = fetchBaseQuery({
@@ -21,13 +21,16 @@ const baseQuery = fetchBaseQuery({
 });
 
 const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
+  const getToken = () => (api.getState() as RootState).auth.accessToken;
+  const requestToken = getToken();
   const result = await baseQuery(args, api, extraOptions);
-  if (result.error && result.error.status === 401) {
+  // A late 401 for a previous account must not end the account now logged in.
+  if (result.error && result.error.status === 401 && getToken() === requestToken) {
     console.warn('Unauthorized! Logging out user...');
-    Cookies.remove('admin_authToken');
+    removeStoredToken();
     localStorage.removeItem(DW_AUTO_REFRESH_STORAGE_KEY);
     setTimeout(() => {
-      if (window.location.pathname === '/login') return;
+      if (window.location.pathname === '/login' || getStoredToken()) return;
       window.location.href = '/login';
     }, 2000);
   }

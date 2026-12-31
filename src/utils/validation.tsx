@@ -378,7 +378,13 @@ export const addMemberSchema = ({
         .max(20, 'Username cannot exceed 20 characters')
     ),
 
-    mobile: z.string().optional(),
+    // The phone input can leave only the country code (e.g. "+91"), so check validity too
+    mobile: z
+      .string({ required_error: 'Mobile number is required' })
+      .min(1, 'Mobile number is required')
+      .refine((value) => Boolean(parsePhoneNumberFromString(value)?.isValid()), {
+        message: 'Enter a valid mobile number',
+      }),
 
     password: z.preprocess(
       (val) => (typeof val === 'string' ? val.trim() : val),

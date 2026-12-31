@@ -4,20 +4,12 @@ import { z } from 'zod';
 import { toast } from 'react-hot-toast';
 import Text from '@/utils/responsiveText';
 import CustomInput from './CustomInput';
-import {
-  useChangePasswordMutation,
-  useLogoutMutation,
-  useOwnerChangePasswordMutation,
-} from '@/store/api/authApi';
+import { useChangePasswordMutation, useOwnerChangePasswordMutation } from '@/store/api/authApi';
 import { passwordSchema } from '@/utils/validation';
-import { clearUser } from '@/store/slices/userSlice';
-import { logout as clearAuth } from '@/store';
-import { useDispatch } from 'react-redux';
-import apiSlice from '@/store/api/apiSlice';
-import { useNavigate } from 'react-router-dom';
 import { handleApiError } from '@/store/api/apiErrorHandler';
 import { Button } from '../ui/button';
 import { useRoleCheck } from '@/hooks/useRoleCheck';
+import { useEndSession } from '@/hooks/useEndSession';
 
 type FormValues = z.infer<typeof passwordSchema>;
 
@@ -55,10 +47,7 @@ export const ChangePassword = ({
 
   const [changePassword, { isLoading }] = useChangePasswordMutation();
   const [OwnerChangePassword, { isLoading: isOwnerLoading }] = useOwnerChangePasswordMutation();
-  const [logout, { isLoading: logoutLoading }] = useLogoutMutation();
-
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const { endSession, isEnding } = useEndSession();
   const { isOwner, isRoleUser } = useRoleCheck();
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
@@ -79,11 +68,7 @@ export const ChangePassword = ({
 
       if (res.status) {
         toast.success('Password changed successfully');
-        await logout().unwrap();
-        dispatch(clearAuth());
-        dispatch(clearUser());
-        apiSlice.util.resetApiState();
-        navigate('/login', { replace: true });
+        await endSession();
         close?.();
       }
     } catch (err: any) {
@@ -92,16 +77,8 @@ export const ChangePassword = ({
   };
 
   const handleCancel = async () => {
-    try {
-      await logout().unwrap();
-      dispatch(clearAuth());
-      dispatch(clearUser());
-      apiSlice.util.resetApiState();
-      navigate('/login', { replace: true });
-      close?.();
-    } catch (err: any) {
-      handleApiError(err, 'Failed to logout');
-    }
+    await endSession();
+    close?.();
   };
 
   return (
@@ -126,17 +103,17 @@ export const ChangePassword = ({
             labelClassName={`${lableClass} text-textcolor`}
           />
         ))}
-        <div className="flex gap-3 !mt-6">
+        <div className="flex flex-col sm:flex-row gap-3 !mt-6">
           {!hideCancelBtn && (
             <Button
               type="button"
               variant="outline"
-              disabled={logoutLoading}
+              disabled={isEnding}
               size="xl"
               className="w-full"
               onClick={handleCancel}
             >
-              {logoutLoading ? 'Logging out...' : 'Cancel'}
+              {isEnding ? 'Logging out...' : 'Login with another account'}
             </Button>
           )}
           <Button type="submit" disabled={isLoading} size="xl" className="w-full">

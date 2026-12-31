@@ -6,6 +6,8 @@ type LoadingButtonProps = {
   disabled?: boolean;
   children: React.ReactNode;
   onClick?: () => void;
+  /** Smaller padding / text (e.g. inside modals) */
+  compact?: boolean;
 };
 const SubmitButton: React.FC<LoadingButtonProps> = ({
   type = 'button',
@@ -13,6 +15,7 @@ const SubmitButton: React.FC<LoadingButtonProps> = ({
   disabled = false,
   children,
   onClick,
+  compact = false,
 }) => {
   const isDisabled = disabled || isLoading;
   return (
@@ -21,7 +24,8 @@ const SubmitButton: React.FC<LoadingButtonProps> = ({
       onClick={onClick}
       disabled={isDisabled}
       className={clsx(
-        'px-6 py-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2',
+        compact ? 'px-4 py-2 text-sm' : 'px-6 py-4',
+        'rounded-lg font-medium transition-all flex items-center justify-center gap-2',
         'bg-btn-gradient hover:opacity-90 text-[#072C50] font-semibold',
         {
           'opacity-60 cursor-not-allowed': isDisabled,

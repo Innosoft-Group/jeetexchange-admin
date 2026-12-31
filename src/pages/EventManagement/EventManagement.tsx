@@ -23,7 +23,7 @@ import BetSuspended from './modal/BetSuspended';
 import { X } from 'lucide-react';
 import { Tooltip } from 'react-tooltip';
 import { useDebounce } from '@/hooks/debounce';
-import BetConfig from './modal/BetConfig';
+import BetConfigModal from './betConfig/BetConfigModal';
 import Pagination from '@/components/common/Pagination';
 import { Button } from '@/components/ui/button';
 import ResponsiveDataTable from '@/components/mobileCards/ResponsiveDataTable';
@@ -407,7 +407,7 @@ const EventManagement = () => {
     },
   ];
 
-  const width = activeModal === 'bet-config' && '!w-full sm:max-w-[600px]';
+  const width = activeModal === 'bet-config' && '!w-full sm:max-w-[900px]';
 
   return (
     <div className="padding">
@@ -507,7 +507,9 @@ const EventManagement = () => {
             isSuspendLoading={isSuspendLoading}
           />
         )}
-        {activeModal === 'bet-config' && event && <BetConfig event={event} onCancel={closeModal} />}
+        {activeModal === 'bet-config' && event && (
+          <BetConfigModal event={event} onCancel={closeModal} />
+        )}
       </Modal>
     </div>
   );

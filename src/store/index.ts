@@ -1,9 +1,23 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, Middleware } from '@reduxjs/toolkit';
 import { setupListeners } from '@reduxjs/toolkit/query';
-import { authSlice } from './slices/authSlice';
+import { authSlice, setToken } from './slices/authSlice';
 import { apiSlice } from './api/apiSlice';
-import { userReducer } from './slices/userSlice';
-import { roleReducer } from './slices/availableRolesSlice';
+import { clearUser, userReducer } from './slices/userSlice';
+import { clearAvailableRoles, roleReducer } from './slices/availableRolesSlice';
+
+// Every login goes through setToken. Drop the previous account's data first, so
+// it can't show up under the new account.
+const clearPreviousAccount: Middleware =
+  ({ dispatch }) =>
+  (next) =>
+  (action) => {
+    if (setToken.match(action)) {
+      dispatch(clearUser());
+      dispatch(clearAvailableRoles());
+      dispatch(apiSlice.util.resetApiState());
+    }
+    return next(action);
+  };
 
 export const store = configureStore({
   reducer: {
@@ -17,7 +31,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
       },
-    }).concat(apiSlice.middleware),
+    }).concat(apiSlice.middleware, clearPreviousAccount),
   devTools: import.meta.env.DEV,
 });
 

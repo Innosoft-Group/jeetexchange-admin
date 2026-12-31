@@ -41,6 +41,7 @@ const InnerMarketRow = ({
     back = [],
     lay = [],
     exposure,
+    oddEvenExposure,
     betCount,
     selectionId,
   } = runner ?? {};
@@ -110,6 +111,19 @@ const InnerMarketRow = ({
                   {(-exposure).toFixed(2)}
                 </p>
               ) : null}
+              {oddEvenExposure &&
+                (['odd', 'even'] as const).map((side) => {
+                  const value = oddEvenExposure[side];
+                  if (!value) return null;
+                  return (
+                    <p
+                      key={side}
+                      className={`text-[12px] font-semibold ${value < 0 ? 'text-green2' : 'text-red-500'}`}
+                    >
+                      <span className="capitalize">{side}</span>: {(-value).toFixed(2)}
+                    </p>
+                  );
+                })}
               {betCount !== undefined && (
                 <span className="whitespace-nowrap rounded-full bg-black px-2 py-1 text-[10px] font-bold text-white shadow-sm">
                   {betCount} bets

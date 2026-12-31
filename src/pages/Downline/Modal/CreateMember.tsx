@@ -150,8 +150,7 @@ const CreateMember: React.FC<CreateMemberProps> = ({ onCancel }) => {
     try {
       await addMember({
         username: data.username,
-        // mobile: data.mobile,
-        ...(data.mobile ? { mobile: data.mobile } : {}),
+        mobile: data.mobile,
         password: data.password,
         roleId: Number(id),
         fromAccount: loggedInRoleName || 'ADMIN',
