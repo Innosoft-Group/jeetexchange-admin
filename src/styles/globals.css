@@ -7,7 +7,6 @@
 
 @layer base {
   :root {
-    /* Win365 brand: Navy #072C50, Gold #EAAD07, Background #F5F7FA */
     --background: 216 33% 97%;
     --foreground: 209 84% 17%;
     --card: 0 0% 100%;

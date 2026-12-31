@@ -10,7 +10,7 @@ import {
   useGetBalanceSummaryQuery,
   useGetBonusAnalyticsQuery,
   useGetBusinessAnalyticsQuery,
-  useGetCasinoAnalyticsQuery,
+  // useGetCasinoAnalyticsQuery,
   useGetDeviceBreakdownQuery,
   useGetGameAnalyticsQuery,
   useGetLoginSummaryQuery,
@@ -21,7 +21,7 @@ import { formatNumberWithCommas, getAllowedRoles } from '@/utils';
 import { resolveDateRange } from '@/utils/helper';
 import dayjs from 'dayjs';
 import { LayoutGrid, User } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, /* useMemo, */ useState } from 'react';
 import { useDispatch } from 'react-redux';
 import DropdownWithDate from '@/components/common/DropdownWithDate';
 import { useCurrentUser } from '@/hooks';
@@ -40,10 +40,10 @@ function DashboardPage() {
     toDate?: Date | undefined;
   }>({});
 
-  const [casinoDateRange, setCasinoDateRange] = useState<{
-    fromDate?: Date;
-    toDate?: Date;
-  }>({});
+  //   const [casinoDateRange, setCasinoDateRange] = useState<{
+  //     fromDate?: Date;
+  //     toDate?: Date;
+  //   }>({});
 
   const [businessDateRange, setBusinessDateRange] = useState<{
     fromDate?: Date;
@@ -83,9 +83,9 @@ function DashboardPage() {
     ...(sport && sport !== 'All' ? { sport } : {}),
   });
 
-  const { data: casinoData } = useGetCasinoAnalyticsQuery({
-    ...resolveDateRange(casinoDateRange, { defaultDays: 6 }),
-  });
+  //   const { data: casinoData } = useGetCasinoAnalyticsQuery({
+  //     ...resolveDateRange(casinoDateRange, { defaultDays: 6 }),
+  //   });
 
   const { data: businessData } = useGetBusinessAnalyticsQuery({
     ...resolveDateRange(businessDateRange, { defaultDays: 6 }),
@@ -135,12 +135,15 @@ function DashboardPage() {
 
   // Top categories chart data
   const topCategoriesChartData =
-    categoryData?.topCategories.map((c) => ({
-      name: c?.category && c.category.toLowerCase(),
-      matches: c.matchCount ? Number(c.matchCount) : 0,
-      betsCount: Number(c.totalBets),
-      platformPL: Number(c.profitLoss),
-    })) ?? [];
+    categoryData?.topCategories
+      // Casino is hidden for now
+      .filter((c) => c?.category?.toLowerCase() !== 'casino')
+      .map((c) => ({
+        name: c?.category && c.category.toLowerCase(),
+        matches: c.matchCount ? Number(c.matchCount) : 0,
+        betsCount: Number(c.totalBets),
+        platformPL: Number(c.profitLoss),
+      })) ?? [];
 
   const balanceSummary = [
     {
@@ -177,7 +180,7 @@ function DashboardPage() {
         'BalanceSummary',
         'UserManagement',
         'GameAnalytics',
-        'CasinoAnalytics',
+        // 'CasinoAnalytics',
         'BusinessAnalytics',
         'TopUsers',
         'TopCategories',
@@ -223,50 +226,50 @@ function DashboardPage() {
   const loggedInRole = user?.data?.role?.name?.toUpperCase();
   const allowedRoles = getAllowedRoles(isRoleUser ? 'OWNER' : loggedInRole);
   const filteredLoginSummary = loginSummery.filter((item) => allowedRoles.includes(item?.role));
-  const casinoAnalytics = [
-    {
-      label: 'Assigned Credit',
-      value: formatValue(casinoData?.gameAnalytics.assignedCredit),
-      visibility: 'OWNER_ONLY',
-    },
-    {
-      label: 'Remaining Credit',
-      value: formatValue(casinoData?.gameAnalytics.remainingCredit),
-      visibility: 'OWNER_ONLY',
-    },
-    {
-      label: 'Bet Count',
-      value: formatValue(casinoData?.gameAnalytics.betCount),
-      visibility: 'All',
-    },
-    {
-      label: 'Bet Stake',
-      value: formatValue(casinoData?.gameAnalytics.stake),
-      visibility: 'All',
-    },
-    {
-      label: 'Rollback Amount',
-      value: formatValue(casinoData?.gameAnalytics.rollbackAmount),
-      visibility: 'All',
-    },
-    {
-      label: 'User Winning',
-      value: formatValue(casinoData?.gameAnalytics.profitLoss),
-      visibility: 'All',
-    },
-    {
-      label: 'Platform PL',
-      value: formatValue(casinoData?.gameAnalytics.platformProfitLoss),
-      visibility: 'All',
-    },
-  ];
+  //   const casinoAnalytics = [
+  //     {
+  //       label: 'Assigned Credit',
+  //       value: formatValue(casinoData?.gameAnalytics.assignedCredit),
+  //       visibility: 'OWNER_ONLY',
+  //     },
+  //     {
+  //       label: 'Remaining Credit',
+  //       value: formatValue(casinoData?.gameAnalytics.remainingCredit),
+  //       visibility: 'OWNER_ONLY',
+  //     },
+  //     {
+  //       label: 'Bet Count',
+  //       value: formatValue(casinoData?.gameAnalytics.betCount),
+  //       visibility: 'All',
+  //     },
+  //     {
+  //       label: 'Bet Stake',
+  //       value: formatValue(casinoData?.gameAnalytics.stake),
+  //       visibility: 'All',
+  //     },
+  //     {
+  //       label: 'Rollback Amount',
+  //       value: formatValue(casinoData?.gameAnalytics.rollbackAmount),
+  //       visibility: 'All',
+  //     },
+  //     {
+  //       label: 'User Winning',
+  //       value: formatValue(casinoData?.gameAnalytics.profitLoss),
+  //       visibility: 'All',
+  //     },
+  //     {
+  //       label: 'Platform PL',
+  //       value: formatValue(casinoData?.gameAnalytics.platformProfitLoss),
+  //       visibility: 'All',
+  //     },
+  //   ];
 
-  const filteredCasinoAnalytics = useMemo(() => {
-    return casinoAnalytics.filter((item) => {
-      if (item.visibility === 'OWNER_ONLY') return isOwner;
-      return true;
-    });
-  }, [isOwner, casinoData]);
+  //   const filteredCasinoAnalytics = useMemo(() => {
+  //     return casinoAnalytics.filter((item) => {
+  //       if (item.visibility === 'OWNER_ONLY') return isOwner;
+  //       return true;
+  //     });
+  //   }, [isOwner, casinoData]);
 
   return (
     <div className="space-y-4">
@@ -316,8 +319,8 @@ function DashboardPage() {
       {/* Metrics Grid */}
       <UserManagementMetrics />
 
-      {/* Content Grid */}
-      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 px-1 md:px-5">
+      {/* Content Grid (add md:grid-cols-2 back when the casino card is re-enabled) */}
+      <div className="grid gap-4 grid-cols-1 px-1 md:px-5">
         <StatCard
           title="Game analytics"
           icon={<reactIcons.game size={28} className="p-1 text-white" />}
@@ -375,7 +378,7 @@ function DashboardPage() {
               />
 
               <Dropdown
-                filterOptions={['All', 'Cricket', 'Soccer', 'Tennis']}
+                filterOptions={['All', 'Cricket' /* , 'Soccer', 'Tennis' */]}
                 onFilterChange={(filter) => {
                   setSport(filter);
                 }}
@@ -385,7 +388,7 @@ function DashboardPage() {
           }
           css="max-h-[320px]"
         />
-        <StatCard
+        {/* <StatCard
           title="Casino analytics"
           icon={<reactIcons.casino size={28} className="p-1 text-white" />}
           stats={filteredCasinoAnalytics}
@@ -415,7 +418,7 @@ function DashboardPage() {
             />
           }
           css="max-h-[320px]"
-        />
+        /> */}
       </div>
 
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 px-1 md:px-5">
@@ -579,7 +582,7 @@ function DashboardPage() {
               />
 
               <Dropdown
-                filterOptions={['SPORTS', 'CASINO']}
+                filterOptions={['SPORTS' /* , 'CASINO' */]}
                 onFilterChange={(filter) => {
                   setCategory(filter);
                 }}

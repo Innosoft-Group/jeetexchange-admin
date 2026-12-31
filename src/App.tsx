@@ -15,27 +15,27 @@ import {
   BetList,
   BetSetting,
   BussinessReports,
-  CasinoBetList,
-  CasinoControl,
-  CasinoDetail,
-  CasinoPlByDownline,
-  CasinoPlByPlayer,
-  CategoryControl,
+  // CasinoBetList,
+  // CasinoControl,
+  // CasinoDetail,
+  // CasinoPlByDownline,
+  // CasinoPlByPlayer,
+  // CategoryControl,
   ContentManagement,
   DashboardPage,
   EventManagement,
   Fixtures,
   Export,
-  FilteredGames,
-  GameControl,
+  // FilteredGames,
+  // GameControl,
   Login,
   NotFoundPage,
   NotificationManagement,
-  PartyWinLose,
+  // PartyWinLose,
   PlByEvent,
   PlByPlayer,
   PlDownline,
-  ProviderControl,
+  // ProviderControl,
   Setting,
   GeneralSettings,
   SubUsers,
@@ -45,7 +45,7 @@ import {
   UserAccountStatement,
   UserBetHistory,
   UserBettingPL,
-  UserPartyWinLose,
+  // UserPartyWinLose,
   RoleWiseAccountStatement,
   BonusStatement,
   PolicyManagement,
@@ -161,14 +161,14 @@ export function App() {
                 }
               />
 
-              <Route
+              {/* <Route
                 path="casino-detail"
                 element={
                   <ModuleRoute moduleName="Users" requiredAccess={['read', 'detailedView']}>
                     <CasinoDetail />
                   </ModuleRoute>
                 }
-              />
+              /> */}
 
               <Route
                 path="transaction-history"
@@ -186,14 +186,14 @@ export function App() {
                   </ModuleRoute>
                 }
               />
-              <Route
+              {/* <Route
                 path="party-win-loss"
                 element={
                   <ModuleRoute moduleName="Users" requiredAccess={['read', 'detailedView']}>
                     <UserPartyWinLose />
                   </ModuleRoute>
                 }
-              />
+              /> */}
             </Route>
             {/* Match Odds Commission */}
             <Route element={<ModuleRoute moduleName="Commission" />}>
@@ -218,15 +218,15 @@ export function App() {
               <Route path="/fixtures" element={ownerOnly(<Fixtures />)} />
               <Route path="/bet-setting" element={ownerOnly(<BetSetting />)} />
             </Route>
-            {/* Casino management */}
-            <Route element={<ModuleRoute moduleName="CasinoControl" />}>
+            {/* Casino management (disabled for now) */}
+            {/* <Route element={<ModuleRoute moduleName="CasinoControl" />}>
               <Route path="/casino-management" element={ownerOnly(<CasinoControl />)}>
                 <Route index element={<CategoryControl />} />
                 <Route path="provider" element={<ProviderControl />} />
                 <Route path="game" element={<GameControl />} />
               </Route>
               <Route path="/casino-management/games" element={ownerOnly(<FilteredGames />)} />
-            </Route>
+            </Route> */}
             {/* Content Management */}
             <Route element={<ModuleRoute moduleName="ContentManagement" />}>
               <Route path="/content-management" element={ownerOnly(<ContentManagement />)}>
@@ -275,15 +275,15 @@ export function App() {
             {/* Reports Routes */}
             <Route element={<ModuleRoute moduleName="MyReport" />}>
               <Route path="/bet-list" element={<BetList />} />
-              <Route path="/casino-bet-list" element={<CasinoBetList />} />
+              {/* <Route path="/casino-bet-list" element={<CasinoBetList />} /> */}
               <Route path="/pl-by-downline" element={<PlDownline />} />
               <Route path="/pl-by-player" element={<PlByPlayer />} />
               <Route path="/pl-by-event" element={<PlByEvent />} />
-              <Route path="/casinopl-by-player" element={<CasinoPlByPlayer />} />
-              <Route path="/casinopl-by-downline" element={<CasinoPlByDownline />} />
+              {/* <Route path="/casinopl-by-player" element={<CasinoPlByPlayer />} /> */}
+              {/* <Route path="/casinopl-by-downline" element={<CasinoPlByDownline />} /> */}
               {/* activity logs */}
               <Route path="/business-reports" element={<BussinessReports />} />
-              <Route path="/party-win-loss" element={<PartyWinLose />} />
+              {/* <Route path="/party-win-loss" element={<PartyWinLose />} /> */}
             </Route>
             <Route
               path="/activity-logs"

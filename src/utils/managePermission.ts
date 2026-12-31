@@ -41,7 +41,7 @@ const ROUTE_PRIORITY = [
   { permissionKey: 'SportAnalysis', href: '/sport-analysis' },
   { permissionKey: 'MyReport', href: '/bet-list' },
   { permissionKey: 'EventManagement', href: '/event-management' },
-  { permissionKey: 'CasinoControl', href: '/casino-management' },
+  // { permissionKey: 'CasinoControl', href: '/casino-management' },
   { permissionKey: 'Transaction', href: '/requests' },
   { permissionKey: 'ContentManagement', href: '/content-management' },
   { permissionKey: 'Bonus', href: '/bonus/policy-management' },

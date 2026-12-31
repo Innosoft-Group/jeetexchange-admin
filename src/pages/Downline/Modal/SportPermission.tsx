@@ -1,5 +1,5 @@
 import { Sport } from '@/types';
-import { initialSports } from '@/utils/constent';
+import { HIDDEN_SPORTS, initialSports } from '@/utils/constent';
 import React, { useEffect, useState } from 'react';
 import { reactIcons } from '@/utils/icons';
 import {
@@ -25,6 +25,7 @@ const SportPermission: React.FC<SportPermissionProps> = ({ selectedUser, onCance
   const [updateSportPermission, { isLoading: submitting }] = useUpdateSportPermissionMutation();
 
   const [sports, setSports] = useState<Sport[]>(initialSports);
+  const visibleSports = sports.filter((s) => !HIDDEN_SPORTS.includes(s.name));
   // const [visiblePassword, setVisiblePassword] = useState(false);
 
   const {
@@ -97,13 +98,13 @@ const SportPermission: React.FC<SportPermissionProps> = ({ selectedUser, onCance
         <span className="col-span-2">Action</span>
       </div>
 
-      {sports.map((sport) => (
+      {visibleSports.map((sport, index) => (
         <div
           key={sport.id}
           className="grid grid-cols-12 items-center bg-green/15 border border-green rounded-xl py-2 px-4 mb-2"
         >
           <span className="col-span-2 text-textcolor font-medium">
-            {String(sport.id).padStart(2, '0')}
+            {String(index + 1).padStart(2, '0')}
           </span>
 
           <span className="col-span-5 text-blue cursor-pointer">{sport.name}</span>

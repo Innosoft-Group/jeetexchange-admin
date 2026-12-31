@@ -1,11 +1,11 @@
-import { CasinoPl, SportsPL } from '@/components/routes';
+import { /* CasinoPl, */ SportsPL } from '@/components/routes';
 import { TabItem, Tabs } from '@/components/ui/tab';
 import { useState } from 'react';
 const UserBettingPL = () => {
   const [activeTab, setActiveTab] = useState('sportpl');
   const tabList: TabItem[] = [
     { id: 'sportpl', label: 'Sports' },
-    { id: 'casinopl', label: 'Casino' },
+    // { id: 'casinopl', label: 'Casino' },
   ];
   const handleTabChange = (tabId: string) => {
     setActiveTab(tabId);
@@ -24,7 +24,7 @@ const UserBettingPL = () => {
         />
       </div>
       {activeTab === 'sportpl' && <SportsPL />}
-      {activeTab === 'casinopl' && <CasinoPl />}
+      {/* {activeTab === 'casinopl' && <CasinoPl />} */}
     </>
   );
 };

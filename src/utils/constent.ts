@@ -58,6 +58,11 @@ export const badgeConfig: Record<string, { code: string; bg: string }> = {
   owner: { code: 'OW', bg: 'bg-blue' },
 };
 
+// Sports hidden in the Sport Permission modal while only Cricket is live.
+// Keep them in initialSports: the modal submits the full list, so removing them there
+// would drop the user's saved permission for these sports.
+export const HIDDEN_SPORTS: string[] = ['Soccer', 'Tennis', 'Casino'];
+
 export const initialSports: Sport[] = [
   { id: 1, name: 'Cricket', active: true },
   { id: 2, name: 'Soccer', active: true },
@@ -207,19 +212,21 @@ export const managementTabs = [
 export const Sports: TabItem[] = [
   { label: 'All', id: 'All' },
   { label: 'Cricket', id: 'Cricket' },
-  { label: 'Soccer', id: 'Soccer' },
-  { label: 'Tennis', id: 'Tennis' },
+  // Only Cricket is live right now - re-enable when other sports launch
+  // { label: 'Soccer', id: 'Soccer' },
+  // { label: 'Tennis', id: 'Tennis' },
 ];
 
 export const EventTabs: TabItem[] = [
   { label: 'Sports', id: 'Sports' },
-  { label: 'Casino', id: 'Casino' },
+  // { label: 'Casino', id: 'Casino' },
 ];
 
 export const SportsTabs: TabItem[] = [
   { label: 'Cricket', id: 'Cricket' },
-  { label: 'Soccer', id: 'Soccer' },
-  { label: 'Tennis', id: 'Tennis' },
+  // Only Cricket is live right now - re-enable when other sports launch
+  // { label: 'Soccer', id: 'Soccer' },
+  // { label: 'Tennis', id: 'Tennis' },
 ];
 export const instructions1 = [
   { id: 1, text: 'User deposits: ₹1,000' },

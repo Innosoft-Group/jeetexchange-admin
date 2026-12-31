@@ -275,17 +275,17 @@ const AllDownlineListing = () => {
         return <div className=" text-center">{user.partnership}</div>;
       },
     },
-    {
-      accessorKey: 'casinoPartnership',
-      header: 'Casino Partnership %',
-      meta: {
-        align: 'center',
-      },
-      cell: ({ row }) => {
-        const user = row.original;
-        return <div className=" text-center">{user.casinoPartnership || '-'}</div>;
-      },
-    },
+    //     {
+    //       accessorKey: 'casinoPartnership',
+    //       header: 'Casino Partnership %',
+    //       meta: {
+    //         align: 'center',
+    //       },
+    //       cell: ({ row }) => {
+    //         const user = row.original;
+    //         return <div className=" text-center">{user.casinoPartnership || '-'}</div>;
+    //       },
+    //     },
     {
       accessorKey: 'downlineBalance',
       header: 'Downline Bal.',

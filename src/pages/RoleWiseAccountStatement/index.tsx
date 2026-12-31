@@ -30,7 +30,7 @@ const contextOptionsForGameTransaction = [
   'Lost',
   'Rollback',
   'Bet',
-  'CasinoBetRefund',
+  // 'CasinoBetRefund',
 ];
 
 // type (Debit / Credit)

@@ -358,12 +358,12 @@ export const manageRoleSchema = (type?: string) =>
 
 export const addMemberSchema = ({
   minPartnership = 0,
-  minCasinoPartnership = minPartnership,
+  // minCasinoPartnership = minPartnership,
   isOwner = false,
   createUser = false,
 }: {
   minPartnership?: number;
-  minCasinoPartnership?: number;
+  // minCasinoPartnership?: number;
   isOwner?: boolean;
   createUser?: boolean;
 }) =>
@@ -419,50 +419,50 @@ export const addMemberSchema = ({
           }
         )
     ),
-    casinoPartnership: z.preprocess(
-      (val) => (val === '' ? undefined : Number(val)),
-      z
-        .number({
-          required_error: 'Casino Partnership is required',
-          invalid_type_error: 'Casino Partnership must be a number',
-        })
-        .int('Casino Partnership must be a whole number')
-        .refine(
-          (value) => {
-            // ⭐ Case 1: Any role creating USER → must be 100
-            if (createUser) {
-              return value === 100;
-            }
+    // casinoPartnership: z.preprocess(
+    //   (val) => (val === '' ? undefined : Number(val)),
+    //   z
+    //     .number({
+    //       required_error: 'Casino Partnership is required',
+    //       invalid_type_error: 'Casino Partnership must be a number',
+    //     })
+    //     .int('Casino Partnership must be a whole number')
+    //     .refine(
+    //       (value) => {
+    //         // ⭐ Case 1: Any role creating USER → must be 100
+    //         if (createUser) {
+    //           return value === 100;
+    //         }
 
-            // ⭐ Case 2: Owner creating Subadmin → 1–99
-            if (isOwner) {
-              return value > 0 && value < 100;
-            }
+    //         // ⭐ Case 2: Owner creating Subadmin → 1–99
+    //         if (isOwner) {
+    //           return value > 0 && value < 100;
+    //         }
 
-            // ⭐ Case 3: Non-owner creating Member → min → 99
-            return value > minCasinoPartnership && value <= 99;
-          },
-          {
-            message: getPartnershipErrorMessage(isOwner, createUser, minCasinoPartnership),
-          }
-        )
-    ),
+    //         // ⭐ Case 3: Non-owner creating Member → min → 99
+    //         return value > minCasinoPartnership && value <= 99;
+    //       },
+    //       {
+    //         message: getPartnershipErrorMessage(isOwner, createUser, minCasinoPartnership),
+    //       }
+    //     )
+    // ),
     creditLimit: z
       .number({ invalid_type_error: 'Deposit Amount must be a number' })
       .positive('Deposit Amount must be positive')
       .min(1, 'Min Deposit amount must be greater than 0')
       .max(999999999, 'Deposit Amount cannot exceed 9 digits')
       .optional(),
-    commission: z.preprocess(
-      (val) => (val === '' || val === null || val === undefined ? undefined : Number(val)),
-      z
-        .number({
-          required_error: 'Commission is required',
-          invalid_type_error: 'Commission must be a number',
-        })
-        .min(0, 'Commission cannot be less than 0')
-        .max(100, 'Commission cannot be more than 100')
-    ),
+    // commission: z.preprocess(
+    //   (val) => (val === '' || val === null || val === undefined ? undefined : Number(val)),
+    //   z
+    //     .number({
+    //       required_error: 'Commission is required',
+    //       invalid_type_error: 'Commission must be a number',
+    //     })
+    //     .min(0, 'Commission cannot be less than 0')
+    //     .max(100, 'Commission cannot be more than 100')
+    // ),
   });
 const getPartnershipErrorMessage = (
   isOwner: boolean,

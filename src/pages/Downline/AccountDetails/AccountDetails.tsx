@@ -28,7 +28,7 @@ const AccountDetails = () => {
     // { id: 'casino-detail', label: 'Casino Pnl' },
     { id: 'transaction-history', label: 'Transaction History' },
     { id: 'login-history', label: 'Activity Log' },
-    { id: 'party-win-loss', label: 'Party Win Loss' },
+    // { id: 'party-win-loss', label: 'Party Win Loss' },
   ];
   const tabListUsers: TabItem[] = [
     { id: 'account-summary', label: 'Account Summary' },
