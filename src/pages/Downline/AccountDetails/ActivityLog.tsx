@@ -27,7 +27,6 @@ const ActivityLog = () => {
   const [exportActivityLog] = useExportActivityLogMutation();
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [visibleRows, setVisibleRows] = useState<Record<string, boolean>>({});
   const { data, isLoading, isFetching, isError, refetch } = useGetLoginHistoryQuery(
     {
       fromDate: appliedRange?.from?.toISOString(),
@@ -63,12 +62,6 @@ const ActivityLog = () => {
     }
   };
   const totalItems = Number(data?.pagination?.totalItems);
-  const toggleVisibility = (rowId: string): void => {
-    setVisibleRows((prev) => ({
-      ...prev,
-      [rowId]: !prev[rowId],
-    }));
-  };
   const maskValue = (value?: string): string => {
     return value ? '*****' : '';
   };
@@ -141,11 +134,9 @@ const ActivityLog = () => {
       accessorKey: 'isp',
       header: 'ISP',
       cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
-
         return (
           <div className="text-xs sm:text-sm text-dark-gray2">
-            {isVisible ? row.original.isp : maskValue(row.original.isp || '-')}
+            {maskValue(row.original.isp || '-')}
           </div>
         );
       },
@@ -154,37 +145,25 @@ const ActivityLog = () => {
       accessorKey: 'location',
       header: 'City / State / Country',
       cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
         const { city, state, country } = row.original;
 
         const locationText = [city, state, country].filter(Boolean).join(' / ');
 
         return (
-          <div className="text-xs sm:text-sm text-dark-gray2">
-            {isVisible ? locationText || '-' : maskValue(locationText || '-')}
-          </div>
+          <div className="text-xs sm:text-sm text-dark-gray2">{maskValue(locationText || '-')}</div>
         );
       },
     },
     {
       id: 'action',
       header: 'Action',
-      cell: ({ row }) => {
-        const isVisible = visibleRows[row.id];
-
+      cell: () => {
         return (
           <div className="flex justify-center">
-            {isVisible ? (
-              <reactIcons.eye
-                className="h-5 w-5 cursor-pointer text-primary"
-                onClick={() => toggleVisibility(row.id)}
-              />
-            ) : (
-              <reactIcons.eyeof
-                className="h-5 w-5 cursor-pointer text-dark-gray2-500 hover:text-primary"
-                onClick={() => toggleVisibility(row.id)}
-              />
-            )}
+            <reactIcons.eyeof
+              aria-disabled="true"
+              className="h-5 w-5 cursor-not-allowed text-dark-gray2-500 opacity-50"
+            />
           </div>
         );
       },

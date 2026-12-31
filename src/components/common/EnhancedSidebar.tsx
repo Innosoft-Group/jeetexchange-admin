@@ -639,8 +639,21 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
         )}
       >
         {/* Sidebar header */}
-        <div className="flex w-[150px] items-center bg-header p-4 pl-6">
-          <img src="/images/jeetexchange-logo.png" alt="" />
+        <div
+          className={cn(
+            'flex h-16 shrink-0 items-center bg-header',
+            isOpen ? 'w-[150px] p-4 pl-6' : 'w-full justify-center p-3'
+          )}
+        >
+          {isOpen ? (
+            <img src="/images/jeetexchange-logo.png" alt="JeetExchange" />
+          ) : (
+            <img
+              src="/images/jeetexchange-icon.png"
+              alt="JeetExchange"
+              className="h-full w-auto object-contain"
+            />
+          )}
 
           {/* Toggle button - desktop only */}
           {/* <Button
