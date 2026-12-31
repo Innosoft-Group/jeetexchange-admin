@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery, type FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
 import { type RootState } from '@/store';
 import { getStoredToken, removeStoredToken } from '@/utils/authToken';
 import { DW_AUTO_REFRESH_STORAGE_KEY } from '@/utils/storageKeys';
@@ -20,6 +20,15 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
+// Some API errors are plain text, not JSON. Show that text to the user instead
+// of the JSON parsing error. HTML error pages get a general message.
+const readPlainTextError = (error: FetchBaseQueryError): FetchBaseQueryError => {
+  if (error.status !== 'PARSING_ERROR' || error.originalStatus < 400) return error;
+  const text = error.data.trim();
+  const message = text && !text.startsWith('<') ? text : 'Something went wrong. Please try again.';
+  return { status: error.originalStatus, data: { message } };
+};
+
 const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
   const getToken = () => (api.getState() as RootState).auth.accessToken;
   const requestToken = getToken();
@@ -34,7 +43,8 @@ const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
       window.location.href = '/login';
     }, 2000);
   }
-  return result;
+  // After the 401 check, so a wrong MFA code sent as plain text doesn't log the user out.
+  return result.error ? { ...result, error: readPlainTextError(result.error) } : result;
 };
 
 export const apiSlice = createApi({

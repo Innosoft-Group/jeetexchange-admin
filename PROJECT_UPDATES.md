@@ -24,6 +24,7 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 
 ### 2026-12-31
 
+- API errors sent as plain text (e.g. "Invalid Credentials" for a wrong MFA code) now show that text instead of "SyntaxError: Unexpected token...". Applies to every page (`src/store/api/apiSlice.ts`).
 - Sport Analysis event page: odd/even markets show the Odd and Even results separately instead of adding them together (`src/pages/SportAnalysis/EventDetails/useEventCatalog.ts`, `components/InnerMarketRow.tsx`).
 - Login is now per tab: the token moved from a cookie shared by all tabs to the tab's own `sessionStorage`, so Owner, Super Master and Master can be open side by side without mixing data. A refresh keeps the tab's account; a new or reopened tab asks for login. Logging in also clears the previous account's data, and a late 401 for an old account no longer logs out the new one (`src/utils/authToken.ts`, `src/store/slices/authSlice.ts`, `src/store/api/apiSlice.ts`, `src/store/index.ts`).
 - Bet Config: the event Bet Config modal and the Default Setting page use the new per-market design (stakes, odds range, profit limits, exposure and bet delay, Premium market, confirm popup, stake-only reset), ported from Ninewicket/rsplay (`src/pages/EventManagement/betConfig/`). **Needs the backend `/betconfig/dynamic` API**; until it is live both screens show "Bet config could not be loaded" and nothing can be saved. The old modal (`modal/BetConfig.tsx`) and old API hooks are kept but unused.
