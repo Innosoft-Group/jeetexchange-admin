@@ -13,7 +13,7 @@ import {
   getRunnerExposure,
   RunnerExposureIndex,
 } from '../marketHelpers';
-import { Market, Odds, Runner } from '../types';
+import { Market, OddEvenExposure, Odds, Runner } from '../types';
 import { NormalMarket } from './components/MarketPanel';
 
 const CATALOG_MARKET_TYPES = ['match odds', 'bookmaker', 'mini bookmaker', 'over/under', 'set'];
@@ -63,23 +63,23 @@ const formatBestPriceRunners = (market: Market): Runner[] => {
 // Odd/even fancy markets have a single catalogue runner (selectionId ===
 // marketId) covering both sides, but /exposure/risk-manager reports them as
 // two separate selections suffixed "_ODD"/"_EVEN" — neither of which equals
-// the catalogue selectionId. Sum both suffixed selections for this marketId
-// instead of the normal exact-selectionId match.
+// the catalogue selectionId. Each holds the P/L if that side wins, so they
+// are kept apart: only one side can win, and a sum matches neither result.
 const getOddEvenExposure = (
   index: RunnerExposureIndex | undefined,
   marketId?: string
-): number | undefined => {
+): OddEvenExposure | undefined => {
   if (!marketId) return undefined;
 
-  const oddExposure = getRunnerExposure(index, marketId, `${marketId}_ODD`, {
+  const odd = getRunnerExposure(index, marketId, `${marketId}_ODD`, {
     strictMarketMatch: true,
   })?.uplinePl;
-  const evenExposure = getRunnerExposure(index, marketId, `${marketId}_EVEN`, {
+  const even = getRunnerExposure(index, marketId, `${marketId}_EVEN`, {
     strictMarketMatch: true,
   })?.uplinePl;
 
-  if (oddExposure === undefined && evenExposure === undefined) return undefined;
-  return (oddExposure ?? 0) + (evenExposure ?? 0);
+  if (odd === undefined && even === undefined) return undefined;
+  return { odd, even };
 };
 
 // Same reasoning as getOddEvenExposure above, for betCount. Market-level
@@ -196,11 +196,15 @@ export function useEventCatalog(eventId: number) {
             ...r,
             exposure:
               m.gameType?.toLowerCase() === 'oddeven'
-                ? getOddEvenExposure(exposureIndex, m.marketId)
+                ? undefined
                 : getRunnerExposure(exposureIndex, m.marketId, r.selectionId, {
                     marketName: m.marketName,
                     strictMarketMatch: true,
                   })?.uplinePl,
+            oddEvenExposure:
+              m.gameType?.toLowerCase() === 'oddeven'
+                ? getOddEvenExposure(exposureIndex, m.marketId)
+                : undefined,
             // Only "session"/"fancy1" fancy markets show a per-runner bet
             // count — other fancy types (oddeven, etc.) don't ask for it.
             betCount: ['session', 'fancy1'].includes(m.gameType?.toLowerCase() ?? '')

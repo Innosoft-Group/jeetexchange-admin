@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import Cookies from 'js-cookie';
+import { getStoredToken, removeStoredToken, storeToken } from '@/utils/authToken';
 
 interface AuthState {
   accessToken: string | null;
@@ -9,15 +9,12 @@ interface AuthState {
   user?: string;
 }
 
-// 👇 Get initial token from cookies
-const getInitialToken = (): string | null => {
-  if (typeof window === 'undefined') return null;
-  return Cookies.get('admin_authToken') || null;
-};
+// 👇 Get this tab's token, so a refresh keeps its own account
+const initialToken = getStoredToken();
 
 const initialState: AuthState = {
-  accessToken: getInitialToken(),
-  isAuthenticated: Boolean(getInitialToken()),
+  accessToken: initialToken,
+  isAuthenticated: Boolean(initialToken),
   isLoading: false,
   error: null,
 };
@@ -43,12 +40,7 @@ export const authSlice = createSlice({
       state.error = null;
       state.isLoading = false;
 
-      // Save in cookie (1 day expiry)
-      Cookies.set('admin_authToken', token, {
-        expires: 1,
-        secure: true,
-        sameSite: 'strict',
-      });
+      storeToken(token);
     },
 
     // ✅ Remove token on logout
@@ -58,8 +50,7 @@ export const authSlice = createSlice({
       state.isLoading = false;
       state.error = null;
 
-      // Remove from cookie
-      Cookies.remove('admin_authToken');
+      removeStoredToken();
     },
   },
 });

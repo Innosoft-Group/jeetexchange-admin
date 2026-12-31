@@ -15,11 +15,20 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 | Party Win Loss                                       | Disabled | Report and user details tab commented out             |
 | Commission on user Account Summary                   | Removed  | Display and edit controls removed                     |
 | Activity Log eye button                              | Disabled | ISP and City / State / Country always show as `*****` |
+| Mobile Number in Create Member                       | Required | Must be a valid number, for every role                |
+| First login without password change                  | Enabled  | Closing the tab ends the login                        |
+| Several accounts in one browser                      | Enabled  | Each tab has its own login; a new tab asks for login  |
+| Bet Config (event modal and Default Setting)         | Waiting  | Needs backend `/betconfig/dynamic` API                |
 
 ## Change log
 
 ### 2026-12-31
 
+- Sport Analysis event page: odd/even markets show the Odd and Even results separately instead of adding them together (`src/pages/SportAnalysis/EventDetails/useEventCatalog.ts`, `components/InnerMarketRow.tsx`).
+- Login is now per tab: the token moved from a cookie shared by all tabs to the tab's own `sessionStorage`, so Owner, Super Master and Master can be open side by side without mixing data. A refresh keeps the tab's account; a new or reopened tab asks for login. Logging in also clears the previous account's data, and a late 401 for an old account no longer logs out the new one (`src/utils/authToken.ts`, `src/store/slices/authSlice.ts`, `src/store/api/apiSlice.ts`, `src/store/index.ts`).
+- Bet Config: the event Bet Config modal and the Default Setting page use the new per-market design (stakes, odds range, profit limits, exposure and bet delay, Premium market, confirm popup, stake-only reset), ported from Ninewicket/rsplay (`src/pages/EventManagement/betConfig/`). **Needs the backend `/betconfig/dynamic` API**; until it is live both screens show "Bet config could not be loaded" and nothing can be saved. The old modal (`modal/BetConfig.tsx`) and old API hooks are kept but unused.
+- First login: if the tab is closed before the password is changed, opening the app again shows the login page instead of the change password modal. A refresh in the same tab keeps the modal (this comes from the per-tab login above). The modal's Cancel button is now "Login with another account" and works even if the logout API fails (`src/hooks/useEndSession.ts`, `src/components/common/ChangePassword.tsx`).
+- Create Member: Mobile Number is now mandatory and must be a valid number, for every role (`src/utils/validation.tsx`, `src/pages/Downline/Modal/CreateMember.tsx`).
 - Account Summary: removed the Commission row and its edit controls (`src/pages/Downline/AccountDetails/AccountSummary.tsx`). The API hook is kept.
 - Sidebar: the collapsed sidebar shows a J icon instead of a cut-off logo (`src/components/common/EnhancedSidebar.tsx`, `public/images/jeetexchange-icon.png`).
 - Activity Log tables: eye button disabled, and ISP and location always masked (IP Address stays visible) (`src/pages/ActivityLogs/index.tsx`, `src/pages/Downline/AccountDetails/ActivityLog.tsx`). Exports are unchanged.

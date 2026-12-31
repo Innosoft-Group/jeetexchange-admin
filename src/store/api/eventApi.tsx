@@ -7,6 +7,12 @@ import {
   MarketResponse,
 } from '@/types';
 import { FixtureResponse, FixtureStatus } from '@/pages/EventManagement/types';
+import {
+  BetConfigScope,
+  DynamicBetConfigBody,
+  DynamicBetConfigResponse,
+} from '@/pages/EventManagement/betConfig/types';
+import { toBetConfigScope } from '@/pages/EventManagement/betConfig/utils';
 import apiSlice from './apiSlice';
 
 const eventApi = apiSlice.injectEndpoints({
@@ -152,6 +158,38 @@ const eventApi = apiSlice.injectEndpoints({
       invalidatesTags: ['Fixture'],
     }),
 
+    // Bet config for a sport + market type; pass eventId for event-wise config
+    getDynamicBetConfig: builder.query<DynamicBetConfigResponse, BetConfigScope>({
+      query: (scope) => ({
+        url: '/betconfig/dynamic',
+        method: 'GET',
+        params: { ...toBetConfigScope(scope), ts: Date.now() },
+      }),
+      providesTags: ['BetConfig'],
+      forceRefetch() {
+        return true;
+      },
+    }),
+
+    updateDynamicBetConfig: builder.mutation<ApiResposne, DynamicBetConfigBody>({
+      query: (body) => ({
+        url: '/betconfig/dynamic',
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['BetConfig'],
+    }),
+
+    // Clear saved stakes so they follow the live feed / platform default again
+    resetDynamicBetConfigStake: builder.mutation<ApiResposne, BetConfigScope>({
+      query: (scope) => ({
+        url: '/betconfig/dynamic/reset-stake',
+        method: 'PATCH',
+        body: toBetConfigScope(scope),
+      }),
+      invalidatesTags: ['BetConfig'],
+    }),
+
     // Default Bet config (per sport)
     getDefaultBetSetting: builder.query<BetConfigResponse, { sport: string }>({
       query: ({ sport }) => ({
@@ -260,6 +298,9 @@ export const {
   useMultipleStatusChangeMutation,
   useGetFixturesQuery,
   useUpdateFixtureStatusMutation,
+  useGetDynamicBetConfigQuery,
+  useUpdateDynamicBetConfigMutation,
+  useResetDynamicBetConfigStakeMutation,
   useGetDefaultBetSettingQuery,
   useGetGlobalDefaultBetConfigQuery,
   useUpdateDefaultBetSettingMutation,

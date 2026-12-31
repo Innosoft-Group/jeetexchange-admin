@@ -106,6 +106,12 @@ export interface Odds {
   [key: string]: any;
 }
 
+// P/L of an odd/even market for each possible result
+export interface OddEvenExposure {
+  odd?: number;
+  even?: number;
+}
+
 // Each runner inside a market
 export interface Runner {
   selectionId?: string | number;
@@ -128,6 +134,7 @@ export interface Runner {
   back: Odds[];
   lay: Odds[];
   exposure?: number;
+  oddEvenExposure?: OddEvenExposure;
   betCount?: number;
 }
 
