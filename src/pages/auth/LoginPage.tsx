@@ -25,7 +25,7 @@ export const isAgentRole = (role: string | undefined | null) => {
 
 type LoginFormData = z.infer<typeof loginSchema>;
 const agentUrl = import.meta.env.VITE_AGENT_URL;
-const adminUrl = import.meta.env.VITE_ADMIN_URL;
+// const adminUrl = import.meta.env.VITE_ADMIN_URL;
 
 type MfaLoginResponse = Exclude<LoginResponse, { accessToken: string }>;
 const isMfaLoginResponse = (res: LoginResponse): res is MfaLoginResponse =>
@@ -45,8 +45,8 @@ function Login() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const getLocation = window.location.origin + location.pathname;
-  const isAgentPanel = getLocation === agentUrl;
+  // const getLocation = window.location.origin + location.pathname;
+  // const isAgentPanel = getLocation === agentUrl;
   const {
     control,
     handleSubmit,
@@ -64,23 +64,23 @@ function Login() {
       };
       const res = await loginMutation(payload).unwrap();
       if (res?.accessToken) {
-        const allowedUrl = isAgentRole(res?.role.name) ? agentUrl : adminUrl;
-        if (!import.meta.env.PROD || getLocation === allowedUrl) {
-          dispatch(setToken(res.accessToken));
-          navigate('/', { replace: true });
+        // const allowedUrl = isAgentRole(res?.role.name) ? agentUrl : adminUrl;
+        // if (!import.meta.env.PROD || getLocation === allowedUrl) {
+        dispatch(setToken(res.accessToken));
+        navigate('/', { replace: true });
 
-          // if (res?.transactionCode) {
-          //   if (res?.role?.name !== 'BANKER') {
-          //     localStorage.setItem('transactionCode', res?.transactionCode);
-          //     navigate('/transaction-code', { replace: true });
-          //   }
-          // } else {
-          //   navigate('/', { replace: true });
-          // }
-        } else {
-          setCustomError('You are not authorized to access this panel.');
-          return;
-        }
+        // if (res?.transactionCode) {
+        //   if (res?.role?.name !== 'BANKER') {
+        //     localStorage.setItem('transactionCode', res?.transactionCode);
+        //     navigate('/transaction-code', { replace: true });
+        //   }
+        // } else {
+        //   navigate('/', { replace: true });
+        // }
+        // } else {
+        //   setCustomError('You are not authorized to access this panel.');
+        //   return;
+        // }
       }
 
       if (isMfaLoginResponse(res)) {
