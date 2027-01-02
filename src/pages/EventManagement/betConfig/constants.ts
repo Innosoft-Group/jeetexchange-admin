@@ -7,6 +7,7 @@ export const MARKET_TYPES = [
   'SESSION',
   'FANCY',
   'BOOKMAKER',
+  'TIEDMATCH',
   'SET',
   'OVERUNDER',
   'PREMIUM',
@@ -17,13 +18,14 @@ export const MARKET_TYPE_LABELS: Record<MarketType, string> = {
   SESSION: 'Session',
   FANCY: 'Fancy',
   BOOKMAKER: 'Bookmaker',
+  TIEDMATCH: 'Tied',
   SET: 'Set',
   OVERUNDER: 'Over/Under',
   PREMIUM: 'Premium',
 };
 
 export const SPORT_MARKETS: Record<string, MarketType[]> = {
-  Cricket: ['NORMAL', 'SESSION', 'FANCY', 'BOOKMAKER', 'PREMIUM'],
+  Cricket: ['NORMAL', 'SESSION', 'FANCY', 'BOOKMAKER', 'TIEDMATCH'],
   Soccer: ['NORMAL', 'OVERUNDER', 'PREMIUM'],
   Tennis: ['NORMAL', 'SET', 'PREMIUM'],
   HorseRacing: ['NORMAL'],

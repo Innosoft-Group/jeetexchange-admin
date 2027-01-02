@@ -22,6 +22,10 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 
 ## Change log
 
+### 2027-01-02
+
+- Bet Config: Cricket now has a Tied market and no longer has Premium (`src/pages/EventManagement/betConfig/constants.ts`). Soccer and Tennis still list Premium. The backend must accept `TIEDMATCH` as a market type.
+
 ### 2026-12-31
 
 - API errors sent as plain text (e.g. "Invalid Credentials" for a wrong MFA code) now show that text instead of "SyntaxError: Unexpected token...". Applies to every page (`src/store/api/apiSlice.ts`).
