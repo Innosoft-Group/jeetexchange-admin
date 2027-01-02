@@ -58,6 +58,9 @@ import {
   CreateRoles,
   SportAnalysis,
   SportAnalysisEventDetails,
+  DWRequest,
+  ManageAccount,
+  CryptoConversion,
 } from '@/components/routes';
 import { useRoleCheck } from './hooks/useRoleCheck';
 import ProtectedAdminRoutes from './components/routes/ProtectedAdminRoutes';
@@ -242,11 +245,12 @@ export function App() {
                 <Route path="statement" element={ownerOnly(<BonusStatement />)} />
               </Route>
             </Route>
-            {/* <Route element={<ModuleRoute moduleName="BankingManagement" />}>
+            {/* Banking Management */}
+            <Route element={<ModuleRoute moduleName="BankingManagement" />}>
               <Route path="/requests/:mode?/:type?" element={<DWRequest />} />
               <Route path="/manage-account/:type?" element={<ManageAccount />} />
               <Route path="/crypto-conversion" element={<CryptoConversion />} />
-            </Route> */}
+            </Route>
             <Route
               path="/rolewise-account-statement"
               element={
