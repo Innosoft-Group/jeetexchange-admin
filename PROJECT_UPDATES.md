@@ -18,12 +18,15 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 | Mobile Number in Create Member                       | Required | Must be a valid number, for every role                |
 | First login without password change                  | Enabled  | Closing the tab ends the login                        |
 | Several accounts in one browser                      | Enabled  | Each tab has its own login; a new tab asks for login  |
+| Banking Management                                   | Enabled  | Requests, accounts, crypto rates; needs backend APIs  |
 | Bet Config (event modal and Default Setting)         | Waiting  | Needs backend `/betconfig/dynamic` API                |
 
 ## Change log
 
 ### 2027-01-02
 
+- Banking Management is enabled again: Deposit/Withdraw Request, Manage Accounts and Crypto Conversion Settings, in the owner/staff menu (with the `BankingManagement` permission) and the downline user menu (`src/App.tsx`, `src/components/common/EnhancedSidebar.tsx`).
+- Deposit/Withdraw Request: exporting from the Bank tab now applies the bank filter (`src/hooks/Bankerhooks/useDwRequest.tsx`).
 - Bet Config: Cricket now has a Tied market and no longer has Premium (`src/pages/EventManagement/betConfig/constants.ts`). Soccer and Tennis still list Premium. The backend must accept `TIEDMATCH` as a market type.
 
 ### 2026-12-31

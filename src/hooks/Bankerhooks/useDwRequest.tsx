@@ -278,7 +278,7 @@ export const useDWRequest = (banker: boolean, id?: string, detail?: string) => {
         type: activeMode,
         paymentMode: activePaymentType,
         isUpi: activeType === 'qr' ? true : false,
-        isBank: activeType === 'bank' ? true : false,
+        isBank: activeType === 'banks' ? true : false,
         isCrypto: activeType === 'crypto' ? true : false,
         isAdmin: isOwner ? true : false,
       };

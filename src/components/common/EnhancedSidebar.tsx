@@ -390,30 +390,30 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
         },
       ],
     },
-    // {
-    //   id: 9,
-    //   name: 'Banking Management',
-    //   icon: Settings,
-    //   img: `${imagekit}/sidebar/bonus.svg`,
-    //   permissionKey: 'BankingManagement',
-    //   children: [
-    //     {
-    //       id: 1,
-    //       name: 'Deposit/Withdraw Request',
-    //       href: '/requests',
-    //     },
-    //     {
-    //       id: 2,
-    //       name: 'Manage Accounts',
-    //       href: '/manage-account',
-    //     },
-    //     {
-    //       id: 3,
-    //       name: 'Crypto Conversion Settings',
-    //       href: '/crypto-conversion',
-    //     },
-    //   ],
-    // },
+    {
+      id: 9,
+      name: 'Banking Management',
+      icon: Settings,
+      img: `${imagekit}/sidebar/bonus.svg`,
+      permissionKey: 'BankingManagement',
+      children: [
+        {
+          id: 1,
+          name: 'Deposit/Withdraw Request',
+          href: '/requests',
+        },
+        {
+          id: 2,
+          name: 'Manage Accounts',
+          href: '/manage-account',
+        },
+        {
+          id: 3,
+          name: 'Crypto Conversion Settings',
+          href: '/crypto-conversion',
+        },
+      ],
+    },
     {
       id: 10,
       name: 'Roles And Privileges',
@@ -534,29 +534,29 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
       icon: Settings,
       href: '/rolewise-account-statement',
     },
-    // {
-    //   id: 6,
-    //   name: 'Banking Management',
-    //   icon: Settings,
-    //   img: `${imagekit}/sidebar/bonus.svg`,
-    //   children: [
-    //     {
-    //       id: 1,
-    //       name: 'Deposit/Withdraw Request',
-    //       href: '/requests',
-    //     },
-    //     {
-    //       id: 2,
-    //       name: 'Manage Accounts',
-    //       href: '/manage-account',
-    //     },
-    //     {
-    //       id: 3,
-    //       name: 'Crypto Conversion Settings',
-    //       href: '/crypto-conversion',
-    //     },
-    //   ],
-    // },
+    {
+      id: 6,
+      name: 'Banking Management',
+      icon: Settings,
+      img: `${imagekit}/sidebar/bonus.svg`,
+      children: [
+        {
+          id: 1,
+          name: 'Deposit/Withdraw Request',
+          href: '/requests',
+        },
+        {
+          id: 2,
+          name: 'Manage Accounts',
+          href: '/manage-account',
+        },
+        {
+          id: 3,
+          name: 'Crypto Conversion Settings',
+          href: '/crypto-conversion',
+        },
+      ],
+    },
     // {
     //   name: 'Account Statement',
     //   icon: Settings,
