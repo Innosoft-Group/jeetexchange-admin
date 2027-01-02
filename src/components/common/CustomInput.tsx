@@ -5,6 +5,7 @@ import { Eye, EyeOff, ChevronDown } from 'lucide-react';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import { cn } from '@/utils';
+import { usePresence } from '@/hooks/usePresence';
 
 interface CustomInputProps {
   name: string;
@@ -48,6 +49,7 @@ const CustomInput: React.FC<CustomInputProps> = ({
 }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [openSelect, setOpenSelect] = useState(false);
+  const menu = usePresence(openSelect && !disabled);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -115,11 +117,18 @@ const CustomInput: React.FC<CustomInputProps> = ({
                   )}
                 >
                   <span>{selected ? selected.label : placeholder}</span>
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronDown
+                    className={cn('h-4 w-4 transition-transform', openSelect && 'rotate-180')}
+                  />
                 </button>
 
-                {openSelect && !disabled && (
-                  <div className="absolute mt-1 w-full bg-white text-black  border-green rounded-md shadow-md z-10 max-h-40 overflow-auto">
+                {menu.mounted && (
+                  <div
+                    className={cn(
+                      'absolute mt-1 w-full bg-white text-black border-green rounded-md shadow-md z-10 max-h-40 overflow-auto',
+                      menu.className
+                    )}
+                  >
                     {options.map((opt, idx) => (
                       <div
                         key={idx}

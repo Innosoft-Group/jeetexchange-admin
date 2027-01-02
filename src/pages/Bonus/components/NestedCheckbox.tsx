@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { ChevronDown } from 'lucide-react';
+import { Collapse } from '@/components/ui/collapse';
 import React, { useState, useCallback, useMemo } from 'react';
 
 interface SubCategory {
@@ -136,7 +137,7 @@ const NestedCheckbox: React.FC<NestedCheckboxProps> = ({
       </button>
 
       {/* Sub-Categories List */}
-      {isExpanded && (
+      <Collapse open={isExpanded}>
         <ul className="px-4 space-y-1">
           {subCategories.map((subCat) => {
             // Check selection using ID
@@ -186,7 +187,7 @@ const NestedCheckbox: React.FC<NestedCheckboxProps> = ({
             );
           })}
         </ul>
-      )}
+      </Collapse>
     </div>
   );
 };

@@ -28,7 +28,8 @@ export const useDWRequest = (banker: boolean, id?: string, detail?: string) => {
   const role = user.data?.role.name;
 
   const activeMode = mode || 'Credit';
-  const activeType = type || 'qr';
+  // Old crypto links open the UPI tab
+  const activeType = type && type !== 'crypto' ? type : 'qr';
   const [exportDepositWithdrawRequest] = useExportDepositWithdrawRequestMutation();
   /* -------------------- STATE -------------------- */
 
@@ -90,7 +91,7 @@ export const useDWRequest = (banker: boolean, id?: string, detail?: string) => {
       paymentMode: activePaymentType,
     };
     if (activeType === 'qr') p.isUpi = true;
-    if (activeType === 'crypto') p.isCrypto = true;
+    // if (activeType === 'crypto') p.isCrypto = true;
     if (activeType === 'banks') p.isBank = true;
 
     // if (role === 'OWNER') p.isAdmin = true;
@@ -146,21 +147,22 @@ export const useDWRequest = (banker: boolean, id?: string, detail?: string) => {
       refetchOnMountOrArgChange: true,
     }
   );
-  const { data: cryptoPendingData } = useGetDWRequestQuery(
-    { ...pendingCountParams, isCrypto: true },
-    {
-      pollingInterval: autoRefresh ? AUTO_REFRESH_INTERVAL * 1000 : 0,
-      refetchOnMountOrArgChange: true,
-    }
-  );
+  // Crypto disabled - only the UPI and Bank flows are used
+  // const { data: cryptoPendingData } = useGetDWRequestQuery(
+  //   { ...pendingCountParams, isCrypto: true },
+  //   {
+  //     pollingInterval: autoRefresh ? AUTO_REFRESH_INTERVAL * 1000 : 0,
+  //     refetchOnMountOrArgChange: true,
+  //   }
+  // );
 
   const pendingCounts = useMemo(
     () => ({
       banks: Number(bankPendingData?.pagination?.totalItems ?? 0),
       qr: Number(upiPendingData?.pagination?.totalItems ?? 0),
-      crypto: Number(cryptoPendingData?.pagination?.totalItems ?? 0),
+      // crypto: Number(cryptoPendingData?.pagination?.totalItems ?? 0),
     }),
-    [bankPendingData, upiPendingData, cryptoPendingData]
+    [bankPendingData, upiPendingData]
   );
 
   useEffect(() => {
@@ -279,7 +281,7 @@ export const useDWRequest = (banker: boolean, id?: string, detail?: string) => {
         paymentMode: activePaymentType,
         isUpi: activeType === 'qr' ? true : false,
         isBank: activeType === 'banks' ? true : false,
-        isCrypto: activeType === 'crypto' ? true : false,
+        // isCrypto: activeType === 'crypto' ? true : false,
         isAdmin: isOwner ? true : false,
       };
       // if (activeType === 'upi') {

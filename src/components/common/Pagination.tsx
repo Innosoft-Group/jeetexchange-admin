@@ -77,14 +77,14 @@ const Pagination: React.FC<PaginationProps> = ({
         </div>
         <div className="flex gap-2 sm:hidden">
           <button
-            className="rounded-full bg-light-green p-2 disabled:opacity-50"
+            className="rounded-full bg-light-green p-2 transition enabled:active:scale-90 disabled:opacity-50"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage <= 1}
           >
             <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
           <button
-            className="disabled:opacity-50 rounded-full bg-light-green p-2"
+            className="rounded-full bg-light-green p-2 transition enabled:active:scale-90 disabled:opacity-50"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage >= totalPages}
           >
@@ -108,9 +108,9 @@ const Pagination: React.FC<PaginationProps> = ({
             <button
               key={page}
               onClick={() => onPageChange(page)}
-              className={`min-w-[36px] rounded-md px-3 py-2 text-sm font-medium transition ${
+              className={`min-w-[36px] rounded-md px-3 py-2 text-sm font-medium transition active:scale-95 ${
                 currentPage === page
-                  ? 'bg-btn-gradient text-[#072C50] font-semibold shadow-sm'
+                  ? 'bg-btn-gradient text-[#072C50] font-semibold shadow-sm animate-in zoom-in-90 duration-200'
                   : 'text-[#072C50] hover:bg-[#EAAD07]/10'
               }`}
             >
@@ -125,19 +125,19 @@ const Pagination: React.FC<PaginationProps> = ({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage <= 1}
-          className="flex items-center justify-center gap-2 rounded-md border border-[#EAAD07]/50 bg-white text-[#072C50] px-4 py-2 transition hover:bg-[#EAAD07]/10 disabled:cursor-not-allowed disabled:opacity-50"
+          className="group flex items-center justify-center gap-2 rounded-md border border-[#EAAD07]/50 bg-white text-[#072C50] px-4 py-2 transition enabled:active:scale-95 hover:bg-[#EAAD07]/10 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+          <ArrowLeft className="h-4 w-4 transition-transform group-enabled:group-hover:-translate-x-1 sm:h-5 sm:w-5" />
           <span className="text-sm sm:text-base">Previous</span>
         </button>
 
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage >= totalPages}
-          className="flex items-center justify-center gap-2 rounded-md border border-[#EAAD07]/50 bg-white text-[#072C50] px-4 py-2 transition hover:bg-[#EAAD07]/10 disabled:cursor-not-allowed disabled:opacity-50"
+          className="group flex items-center justify-center gap-2 rounded-md border border-[#EAAD07]/50 bg-white text-[#072C50] px-4 py-2 transition enabled:active:scale-95 hover:bg-[#EAAD07]/10 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="text-sm sm:text-base">Next</span>
-          <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+          <ArrowRight className="transition-transform group-enabled:group-hover:translate-x-1 h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       </div>
     </div>

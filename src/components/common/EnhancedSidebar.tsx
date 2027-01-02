@@ -7,7 +7,6 @@ import {
   FileText,
   UserCog,
   ChevronDown,
-  ChevronUp,
   CreditCard,
   Mail,
   LogOut,
@@ -27,6 +26,8 @@ import { clearUser } from '@/store/slices/userSlice';
 import apiSlice from '@/store/api/apiSlice';
 import { useRoleCheck } from '@/hooks/useRoleCheck';
 import { DW_AUTO_REFRESH_STORAGE_KEY } from '@/utils/storageKeys';
+import { usePresence } from '@/hooks/usePresence';
+import { Collapse } from '@/components/ui/collapse';
 import { usePermissions } from '@/context/PermissionContext';
 
 const isMobileViewport = () => window.innerWidth < 768;
@@ -118,11 +119,12 @@ function NavItemComponent({
           {isOpen && (
             <>
               <span className="flex-1 text-left text-xs sm:text-sm">{item.name}</span>
-              {isExpanded ? (
-                <ChevronUp className="ml-2 h-4 w-4" />
-              ) : (
-                <ChevronDown className="ml-2 h-4 w-4" />
-              )}
+              <ChevronDown
+                className={cn(
+                  'ml-2 h-4 w-4 transition-transform duration-200',
+                  isExpanded && 'rotate-180'
+                )}
+              />
             </>
           )}
         </button>
@@ -134,7 +136,7 @@ function NavItemComponent({
           createPortal(
             <div
               style={{ top: flyoutPos.top, left: flyoutPos.left }}
-              className="fixed z-50 min-w-[200px] rounded-lg border border-white/10 bg-sidebar py-2 shadow-navy-shadow"
+              className="fixed z-50 min-w-[200px] rounded-lg border border-white/10 bg-sidebar py-2 shadow-navy-shadow animate-in fade-in-0 slide-in-from-left-2 duration-150"
               onMouseEnter={handleFlyoutEnter}
               onMouseLeave={handleFlyoutLeave}
             >
@@ -168,45 +170,47 @@ function NavItemComponent({
           )}
 
         {/* Tree Menu */}
-        {isExpanded && isOpen && (
-          <div className=" ml-6">
-            <div className="relative border-l-2 border-white/20 space-y-4 py-2">
-              {item.children!.map((child) => (
-                <div key={child.name} className="relative">
-                  {/* tick */}
-                  <span className="absolute -left-0.5 top-2 h-0.5 w-4 bg-gray-600"></span>
+        {isOpen && (
+          <Collapse open={isExpanded}>
+            <div className=" ml-6">
+              <div className="relative border-l-2 border-white/20 space-y-4 py-2">
+                {item.children!.map((child) => (
+                  <div key={child.name} className="relative">
+                    {/* tick */}
+                    <span className="absolute -left-0.5 top-2 h-0.5 w-4 bg-gray-600"></span>
 
-                  {child.children ? (
-                    <NavItemComponent
-                      item={child}
-                      isOpen={isOpen}
-                      level={level + 1}
-                      activeMenu={activeMenu}
-                      setActiveMenu={setActiveMenu}
-                      onToggle={onToggle}
-                    />
-                  ) : (
-                    <NavLink
-                      onClick={() => {
-                        if (isMobileViewport()) {
-                          onToggle?.();
+                    {child.children ? (
+                      <NavItemComponent
+                        item={child}
+                        isOpen={isOpen}
+                        level={level + 1}
+                        activeMenu={activeMenu}
+                        setActiveMenu={setActiveMenu}
+                        onToggle={onToggle}
+                      />
+                    ) : (
+                      <NavLink
+                        onClick={() => {
+                          if (isMobileViewport()) {
+                            onToggle?.();
+                          }
+                        }}
+                        to={child.href!}
+                        className={({ isActive }) =>
+                          cn(
+                            'flex items-center text-xs sm:text-sm transition-colors',
+                            isActive ? 'text-white font-semibold' : 'text-white/70 hover:text-white'
+                          )
                         }
-                      }}
-                      to={child.href!}
-                      className={({ isActive }) =>
-                        cn(
-                          'flex items-center text-xs sm:text-sm transition-colors',
-                          isActive ? 'text-white font-semibold' : 'text-white/70 hover:text-white'
-                        )
-                      }
-                    >
-                      - {child.name}
-                    </NavLink>
-                  )}
-                </div>
-              ))}
+                      >
+                        - {child.name}
+                      </NavLink>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </Collapse>
         )}
       </div>
     );
@@ -407,11 +411,11 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
           name: 'Manage Accounts',
           href: '/manage-account',
         },
-        {
-          id: 3,
-          name: 'Crypto Conversion Settings',
-          href: '/crypto-conversion',
-        },
+        // {
+        //   id: 3,
+        //   name: 'Crypto Conversion Settings',
+        //   href: '/crypto-conversion',
+        // },
       ],
     },
     {
@@ -550,11 +554,11 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
           name: 'Manage Accounts',
           href: '/manage-account',
         },
-        {
-          id: 3,
-          name: 'Crypto Conversion Settings',
-          href: '/crypto-conversion',
-        },
+        // {
+        //   id: 3,
+        //   name: 'Crypto Conversion Settings',
+        //   href: '/crypto-conversion',
+        // },
       ],
     },
     // {
@@ -624,11 +628,15 @@ export function EnhancedSidebar({ isOpen, onToggle }: SidebarProps) {
     }
   };
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const backdrop = usePresence(isOpen, 'fade');
   return (
     <>
       {/* Sidebar backdrop for mobile */}
-      {isOpen && (
-        <div className="fixed inset-0 z-20 bg-sidebar/20   lg:hidden" onClick={onToggle} />
+      {backdrop.mounted && (
+        <div
+          className={cn('fixed inset-0 z-20 bg-sidebar/20 lg:hidden', backdrop.className)}
+          onClick={onToggle}
+        />
       )}
 
       {/* Sidebar */}

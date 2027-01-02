@@ -19,6 +19,8 @@ import { ChevronUp } from 'lucide-react';
 
 import { cn, formatNumberWithCommas, getProfitLossClass } from '@/utils';
 import Text from '@/utils/responsiveText';
+import { getRowKeys, rowEnterStyle } from '@/utils/motion';
+import { Collapse } from '../ui/collapse';
 import { DataTableSkeleton } from '../ui/DataTableskeleton';
 
 type Align = 'left' | 'center' | 'right';
@@ -186,6 +188,8 @@ export function DataTable<TData>({
     green: 'bg-green/5',
   };
 
+  const rowKeys = useMemo(() => getRowKeys(data ?? []), [data]);
+
   const visibleColumnCount = table.getVisibleFlatColumns().length;
 
   return (
@@ -236,38 +240,36 @@ export function DataTable<TData>({
             {isLoading ? (
               <DataTableSkeleton columns={table.getVisibleLeafColumns().length} rows={rows} />
             ) : table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
-                <React.Fragment key={`main_${row.id}`}>
+              table.getRowModel().rows.map((row, position) => (
+                <React.Fragment key={`main_${rowKeys[row.index] ?? row.id}`}>
                   <tr
-                    key={`row_${row.id}`}
+                    style={rowEnterStyle(position)}
                     className={cn(
-                      `border-b border-green3 transition-colors text-left ${rowClassNames}`,
+                      `row-enter border-b border-green3 transition-colors text-left ${rowClassNames}`,
                       rowVariant[rowvariant],
                       row.getIsSelected() && 'bg-muted'
                     )}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <td key={`cell_${cell.id}`} className="px-4 py-1.5 align-middle text-xs">
+                      <td
+                        key={`cell_${cell.column.id}`}
+                        className="px-4 py-1.5 align-middle text-xs"
+                      >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
                   </tr>
 
-                  {row.getIsExpanded() && (
-                    <tr key={`sub_${row.id}`}>
-                      <td colSpan={visibleColumnCount} className="border-b border-green3 p-0">
-                        <div className="w-full overflow-x-auto">
-                          <div style={{ width: '100%' }}>
-                            <div
-                              style={{
-                                width: '100%',
-                              }}
-                              className="p-1"
-                            >
-                              {renderSubRow ? renderSubRow(row.original) : null}
-                            </div>
+                  {enableAccordion && (
+                    <tr>
+                      <td colSpan={visibleColumnCount} className="p-0">
+                        <Collapse open={row.getIsExpanded()}>
+                          <div className="w-full overflow-x-auto border-b border-green3 p-1">
+                            {row.getIsExpanded() && renderSubRow
+                              ? renderSubRow(row.original)
+                              : null}
                           </div>
-                        </div>
+                        </Collapse>
                       </td>
                     </tr>
                   )}

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { usePresence } from '@/hooks/usePresence';
 
 interface GradientSelectProps {
   title?: string;
@@ -17,6 +18,7 @@ const GradientSelect: React.FC<GradientSelectProps> = ({
   className = '',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const menu = usePresence(isOpen);
   const [selected, setSelected] = useState(defaultValue || filterOptions?.[0] || title);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -72,9 +74,9 @@ const GradientSelect: React.FC<GradientSelectProps> = ({
         />
       </button>
 
-      {isOpen && (
+      {menu.mounted && (
         <div
-          className="
+          className={`
             absolute
             left-0
             top-full
@@ -87,7 +89,8 @@ const GradientSelect: React.FC<GradientSelectProps> = ({
             bg-white
             shadow-xl
             z-50
-          "
+            ${menu.className}
+          `}
         >
           {filterOptions.map((option) => (
             <button

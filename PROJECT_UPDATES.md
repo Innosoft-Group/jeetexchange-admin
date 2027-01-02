@@ -18,13 +18,16 @@ Add a new entry at the top of the **Change log** for every change, and keep **Cu
 | Mobile Number in Create Member                       | Required | Must be a valid number, for every role                |
 | First login without password change                  | Enabled  | Closing the tab ends the login                        |
 | Several accounts in one browser                      | Enabled  | Each tab has its own login; a new tab asks for login  |
-| Banking Management                                   | Enabled  | Requests, accounts, crypto rates; needs backend APIs  |
+| Banking Management                                   | Enabled  | UPI and Bank only; needs backend APIs                 |
+| Crypto (requests, accounts, conversion rates)        | Disabled | Commented out; only UPI and Bank are used             |
 | Bet Config (event modal and Default Setting)         | Waiting  | Needs backend `/betconfig/dynamic` API                |
 
 ## Change log
 
 ### 2027-01-02
 
+- Crypto disabled in Banking Management, leaving UPI and Bank: the Crypto tab and its API calls in Deposit/Withdraw Request and Manage Accounts, and the Crypto Conversion Settings page and menu items, are commented out. Old crypto links open the UPI tab. The crypto page, modal and API files are kept (`src/App.tsx`, `src/utils/constent.ts`, `src/hooks/Bankerhooks/`, `src/pages/Banker-management/`, `src/components/common/EnhancedSidebar.tsx`).
+- Small UI movements, using the existing Tailwind animate plugin (no new package): dropdowns, date picker and row action menus fade and slide open and closed; the active tab highlight slides; table rows and mobile cards fade in when their records change; sidebar menus, table sub-rows, sports analysis markets and the downline tree slide open and closed; pages fade in on navigation; buttons and pagination react to press and hover. Turned down for users who set "reduce motion" in their system. Helpers: `src/hooks/usePresence.ts`, `useSlidingHighlight.ts`, `usePageTransition.ts`, `src/components/ui/collapse.tsx`, `src/utils/motion.ts`.
 - Banking Management is enabled again: Deposit/Withdraw Request, Manage Accounts and Crypto Conversion Settings, in the owner/staff menu (with the `BankingManagement` permission) and the downline user menu (`src/App.tsx`, `src/components/common/EnhancedSidebar.tsx`).
 - Deposit/Withdraw Request: exporting from the Bank tab now applies the bank filter (`src/hooks/Bankerhooks/useDwRequest.tsx`).
 - Bet Config: Cricket now has a Tied market and no longer has Premium (`src/pages/EventManagement/betConfig/constants.ts`). Soccer and Tennis still list Premium. The backend must accept `TIEDMATCH` as a market type.

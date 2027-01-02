@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import ApproveRejectedModal from './Modal/ApproveModal';
-import TooltipTruncate from '@/components/TooltipTruncate';
+// import TooltipTruncate from '@/components/TooltipTruncate';
 import { useDWRequest } from '@/hooks/Bankerhooks/useDwRequest';
 import { formatNumberWithCommas } from '@/utils';
 import ResponsiveDataTable from '@/components/mobileCards/ResponsiveDataTable';
@@ -84,229 +84,230 @@ const DWRequest: React.FC<DWRequestProps> = ({ banker = true, id, detail }) => {
   const canDownloadReports = hasModuleAccess('BankingManagement', 'download');
   const canUpdate = hasModuleAccess('BankingManagement', 'update');
 
-  const cryptoRequests: ColumnDef<BankerRequestItem>[] = useMemo(
-    () => [
-      {
-        accessorKey: 'sno',
-        header: 'S. No.',
-        meta: { align: 'center' },
-        cell: ({ row }) => (
-          <span className="flex-center">{(currentPage - 1) * pageSize + row.index + 1}</span>
-        ),
-      },
-      // {
-      //   accessorKey: 'bankerName',
-      //   header: 'Banker Name',
-      //   cell: ({ row }) => <span className="">{row.original.bankerUser?.username || '—'}</span>,
-      // },
-      {
-        accessorKey: 'username',
-        header: 'User Name',
-        cell: ({ row }) => (
-          <div className="flex items-center gap-2 ">
-            <div className="h-7 w-7 bg-brown text-white flex items-center justify-center rounded-lg font-medium">
-              PL
-            </div>
-            <span className=" text-blue">{row.original.user.username}</span>
-          </div>
-        ),
-      },
+  // Crypto disabled - only the UPI and Bank flows are used
+  // const cryptoRequests: ColumnDef<BankerRequestItem>[] = useMemo(
+  //   () => [
+  //     {
+  //       accessorKey: 'sno',
+  //       header: 'S. No.',
+  //       meta: { align: 'center' },
+  //       cell: ({ row }) => (
+  //         <span className="flex-center">{(currentPage - 1) * pageSize + row.index + 1}</span>
+  //       ),
+  //     },
+  //     // {
+  //     //   accessorKey: 'bankerName',
+  //     //   header: 'Banker Name',
+  //     //   cell: ({ row }) => <span className="">{row.original.bankerUser?.username || '—'}</span>,
+  //     // },
+  //     {
+  //       accessorKey: 'username',
+  //       header: 'User Name',
+  //       cell: ({ row }) => (
+  //         <div className="flex items-center gap-2 ">
+  //           <div className="h-7 w-7 bg-brown text-white flex items-center justify-center rounded-lg font-medium">
+  //             PL
+  //           </div>
+  //           <span className=" text-blue">{row.original.user.username}</span>
+  //         </div>
+  //       ),
+  //     },
 
-      {
-        accessorKey: 'walletAddress',
-        header: 'Wallet Address',
-        cell: ({ row }) => (
-          <span className=" text-dark-gray">
-            <TooltipTruncate
-              text={row?.original?.crypto?.walletAddress}
-              maxLength={30}
-              id={`notif-body-${row.original.crypto?.walletAddress}`}
-              className=""
-              copybtn={true}
-            />
-          </span>
-        ),
-      },
-      {
-        accessorKey: 'amount',
-        header: 'Amount',
-        meta: { align: 'center' },
-        cell: ({ row }) => {
-          const convertTaka = row.original.amount * Number(row.original.conversionRate);
-          return (
-            <span className=" font-medium sm:flex-center flex items-center  gap-1">
-              {`${formatNumberWithCommas(row.original.amount)} USDT`}
-              <ArrowLeftRight size={14} />
-              {formatNumberWithCommas(convertTaka)}
-            </span>
-          );
-        },
-      },
-      ...(activeMode !== 'Debit'
-        ? [
-            {
-              accessorKey: 'screenshot',
-              header: 'Screenshot',
-              meta: { align: 'center' },
-              cell: ({ row }) => {
-                const imageUrl = row.original.image;
+  //     {
+  //       accessorKey: 'walletAddress',
+  //       header: 'Wallet Address',
+  //       cell: ({ row }) => (
+  //         <span className=" text-dark-gray">
+  //           <TooltipTruncate
+  //             text={row?.original?.crypto?.walletAddress}
+  //             maxLength={30}
+  //             id={`notif-body-${row.original.crypto?.walletAddress}`}
+  //             className=""
+  //             copybtn={true}
+  //           />
+  //         </span>
+  //       ),
+  //     },
+  //     {
+  //       accessorKey: 'amount',
+  //       header: 'Amount',
+  //       meta: { align: 'center' },
+  //       cell: ({ row }) => {
+  //         const convertTaka = row.original.amount * Number(row.original.conversionRate);
+  //         return (
+  //           <span className=" font-medium sm:flex-center flex items-center  gap-1">
+  //             {`${formatNumberWithCommas(row.original.amount)} USDT`}
+  //             <ArrowLeftRight size={14} />
+  //             {formatNumberWithCommas(convertTaka)}
+  //           </span>
+  //         );
+  //       },
+  //     },
+  //     ...(activeMode !== 'Debit'
+  //       ? [
+  //           {
+  //             accessorKey: 'screenshot',
+  //             header: 'Screenshot',
+  //             meta: { align: 'center' },
+  //             cell: ({ row }) => {
+  //               const imageUrl = row.original.image;
 
-                return (
-                  <div className="flex-center">
-                    {imageUrl ? (
-                      <img
-                        src="/images/Banker/check.png"
-                        onClick={() => {
-                          setPreviewImage(imageUrl);
-                          setActiveModal('Preview');
-                        }}
-                        className="w-5 h-5 cursor-pointer"
-                        alt="screenshot"
-                      />
-                    ) : (
-                      <img src="/images/Banker/check.png" className="w-5 h-5" alt="screenshot" />
-                    )}
-                  </div>
-                );
-              },
-            } as ColumnDef<BankerRequestItem>,
-          ]
-        : []),
+  //               return (
+  //                 <div className="flex-center">
+  //                   {imageUrl ? (
+  //                     <img
+  //                       src="/images/Banker/check.png"
+  //                       onClick={() => {
+  //                         setPreviewImage(imageUrl);
+  //                         setActiveModal('Preview');
+  //                       }}
+  //                       className="w-5 h-5 cursor-pointer"
+  //                       alt="screenshot"
+  //                     />
+  //                   ) : (
+  //                     <img src="/images/Banker/check.png" className="w-5 h-5" alt="screenshot" />
+  //                   )}
+  //                 </div>
+  //               );
+  //             },
+  //           } as ColumnDef<BankerRequestItem>,
+  //         ]
+  //       : []),
 
-      {
-        accessorKey: 'status',
-        header: 'Status',
-        cell: ({ row }) => {
-          const status = row.original.status;
+  //     {
+  //       accessorKey: 'status',
+  //       header: 'Status',
+  //       cell: ({ row }) => {
+  //         const status = row.original.status;
 
-          const badgeColors: Record<string, string> = {
-            Approved: 'bg-green2/10 text-dark-green border-green',
-            Rejected: 'bg-red-100 text-red-600 border border-red-300',
-            Pending: 'bg-yellow-100 text-yellow-700 border border-yellow-300',
-          };
+  //         const badgeColors: Record<string, string> = {
+  //           Approved: 'bg-green2/10 text-dark-green border-green',
+  //           Rejected: 'bg-red-100 text-red-600 border border-red-300',
+  //           Pending: 'bg-yellow-100 text-yellow-700 border border-yellow-300',
+  //         };
 
-          const dotColors: Record<string, string> = {
-            Approved: 'bg-green',
-            Rejected: 'bg-red-600',
-            Pending: 'bg-yellow-700',
-          };
+  //         const dotColors: Record<string, string> = {
+  //           Approved: 'bg-green',
+  //           Rejected: 'bg-red-600',
+  //           Pending: 'bg-yellow-700',
+  //         };
 
-          return (
-            <div
-              className={`flex items-center gap-2 px-3 py-0.5 rounded-lg capitalize text-xs font-medium w-fit ${badgeColors[status]}`}
-            >
-              <div className={`w-2 h-2 rounded-full ${dotColors[status]}`} />
-              {status}
-            </div>
-          );
-        },
-      },
-      {
-        accessorKey: 'reqAt',
-        header: 'Req. At',
-        cell: ({ row }) => (
-          <span className=" text-dark-gray">
-            {moment(row.original.createdAt).format('MMM DD, YYYY h:mm A')}
-          </span>
-        ),
-      },
-      {
-        accessorKey: 'updAt',
-        header: 'Upd. At',
-        cell: ({ row }) => (
-          <span className=" text-dark-gray">
-            {row.original.status === 'Pending'
-              ? '--'
-              : moment(row.original.updatedAt).format('MMM DD, YYYY h:mm A')}
-          </span>
-        ),
-      },
-      {
-        id: 'actions',
-        header: 'Actions',
-        cell: ({ row }) => {
-          const status = row.original.status;
-          return (
-            <div className="flex gap-1">
-              <button
-                disabled={!canUpdate}
-                onClick={() => {
-                  if (status === 'Pending') {
-                    setActiveModal('Reject');
-                    setSelectedRequest({
-                      id: row.original.id,
-                      amount: row.original.amount,
-                      username: row.original.user.username,
-                    });
-                    setActionType('Rejected');
-                    setModalData((prev) => ({
-                      ...prev,
-                      remark: '',
-                    }));
-                  }
-                }}
-                className={`text-xs px-2 py-1 rounded-sm ${status === 'Pending' ? 'bg-red-600 cursor-pointer' : 'bg-red-400 cursor-not-allowed'}  text-white  font-medium disabled:cursor-not-allowed disabled:opacity-50`}
-              >
-                Rejected
-              </button>
-              <button
-                disabled={!canUpdate}
-                onClick={() => {
-                  if (status === 'Pending') {
-                    setActiveModal('Approve');
-                    setSelectedRequest({
-                      id: row.original.id,
-                      amount: row.original.amount,
-                      username: row.original.user.username,
-                    });
-                    setActionType('Approved');
-                    setModalData((prev) => ({
-                      ...prev,
-                      remark: '',
-                    }));
-                  }
-                }}
-                className={`text-xs px-2 py-1 ${status === 'Pending' ? 'bg-dark-green cursor-pointer' : 'bg-dark-green/50 cursor-not-allowed'} rounded-sm text-white font-medium disabled:cursor-not-allowed disabled:opacity-50`}
-              >
-                Approved
-              </button>
-            </div>
-          );
-        },
-      },
-      {
-        id: 'remark',
-        header: 'Remark',
-        meta: { align: 'center' },
-        cell: ({ row }) => {
-          const isDisabled = row.original.status === 'Pending';
+  //         return (
+  //           <div
+  //             className={`flex items-center gap-2 px-3 py-0.5 rounded-lg capitalize text-xs font-medium w-fit ${badgeColors[status]}`}
+  //           >
+  //             <div className={`w-2 h-2 rounded-full ${dotColors[status]}`} />
+  //             {status}
+  //           </div>
+  //         );
+  //       },
+  //     },
+  //     {
+  //       accessorKey: 'reqAt',
+  //       header: 'Req. At',
+  //       cell: ({ row }) => (
+  //         <span className=" text-dark-gray">
+  //           {moment(row.original.createdAt).format('MMM DD, YYYY h:mm A')}
+  //         </span>
+  //       ),
+  //     },
+  //     {
+  //       accessorKey: 'updAt',
+  //       header: 'Upd. At',
+  //       cell: ({ row }) => (
+  //         <span className=" text-dark-gray">
+  //           {row.original.status === 'Pending'
+  //             ? '--'
+  //             : moment(row.original.updatedAt).format('MMM DD, YYYY h:mm A')}
+  //         </span>
+  //       ),
+  //     },
+  //     {
+  //       id: 'actions',
+  //       header: 'Actions',
+  //       cell: ({ row }) => {
+  //         const status = row.original.status;
+  //         return (
+  //           <div className="flex gap-1">
+  //             <button
+  //               disabled={!canUpdate}
+  //               onClick={() => {
+  //                 if (status === 'Pending') {
+  //                   setActiveModal('Reject');
+  //                   setSelectedRequest({
+  //                     id: row.original.id,
+  //                     amount: row.original.amount,
+  //                     username: row.original.user.username,
+  //                   });
+  //                   setActionType('Rejected');
+  //                   setModalData((prev) => ({
+  //                     ...prev,
+  //                     remark: '',
+  //                   }));
+  //                 }
+  //               }}
+  //               className={`text-xs px-2 py-1 rounded-sm ${status === 'Pending' ? 'bg-red-600 cursor-pointer' : 'bg-red-400 cursor-not-allowed'}  text-white  font-medium disabled:cursor-not-allowed disabled:opacity-50`}
+  //             >
+  //               Rejected
+  //             </button>
+  //             <button
+  //               disabled={!canUpdate}
+  //               onClick={() => {
+  //                 if (status === 'Pending') {
+  //                   setActiveModal('Approve');
+  //                   setSelectedRequest({
+  //                     id: row.original.id,
+  //                     amount: row.original.amount,
+  //                     username: row.original.user.username,
+  //                   });
+  //                   setActionType('Approved');
+  //                   setModalData((prev) => ({
+  //                     ...prev,
+  //                     remark: '',
+  //                   }));
+  //                 }
+  //               }}
+  //               className={`text-xs px-2 py-1 ${status === 'Pending' ? 'bg-dark-green cursor-pointer' : 'bg-dark-green/50 cursor-not-allowed'} rounded-sm text-white font-medium disabled:cursor-not-allowed disabled:opacity-50`}
+  //             >
+  //               Approved
+  //             </button>
+  //           </div>
+  //         );
+  //       },
+  //     },
+  //     {
+  //       id: 'remark',
+  //       header: 'Remark',
+  //       meta: { align: 'center' },
+  //       cell: ({ row }) => {
+  //         const isDisabled = row.original.status === 'Pending';
 
-          return (
-            <div className="flex-center">
-              <button
-                disabled={isDisabled}
-                onClick={() => {
-                  setSelectedRequest({
-                    id: row.original.id,
-                    amount: row.original.amount,
-                    username: row.original.user.username,
-                    remark: row.original.remark,
-                  });
-                  setActiveModal('Remark');
-                }}
-                className={`text-xs px-2 py-1 rounded-sm text-black font-medium flex items-center ${
-                  isDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-purple-600 cursor-pointer'
-                }`}
-              >
-                <MessageSquare size={15} />
-              </button>
-            </div>
-          );
-        },
-      } as ColumnDef<BankerRequestItem>,
-    ],
-    [currentPage, activeType, activeMode, pageSize]
-  );
+  //         return (
+  //           <div className="flex-center">
+  //             <button
+  //               disabled={isDisabled}
+  //               onClick={() => {
+  //                 setSelectedRequest({
+  //                   id: row.original.id,
+  //                   amount: row.original.amount,
+  //                   username: row.original.user.username,
+  //                   remark: row.original.remark,
+  //                 });
+  //                 setActiveModal('Remark');
+  //               }}
+  //               className={`text-xs px-2 py-1 rounded-sm text-black font-medium flex items-center ${
+  //                 isDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-purple-600 cursor-pointer'
+  //               }`}
+  //             >
+  //               <MessageSquare size={15} />
+  //             </button>
+  //           </div>
+  //         );
+  //       },
+  //     } as ColumnDef<BankerRequestItem>,
+  //   ],
+  //   [currentPage, activeType, activeMode, pageSize]
+  // );
   const walletBankRequests = useMemo<ColumnDef<BankerRequestItem>[]>(
     () => [
       {
@@ -704,7 +705,7 @@ const DWRequest: React.FC<DWRequestProps> = ({ banker = true, id, detail }) => {
         /> */}
         <ResponsiveDataTable
           data={requests ?? []}
-          columns={activeType === 'crypto' ? cryptoRequests : walletBankRequests}
+          columns={walletBankRequests}
           pinnedKeys={['userName', 'paymentMode', 'amount', 'screenshot', 'totalpl', 'status']}
           actionKeys={['actions']}
           isLoading={isLoading || isFetching}
