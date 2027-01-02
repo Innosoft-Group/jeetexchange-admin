@@ -1,3 +1,4 @@
+import { Collapse } from '@/components/ui/collapse';
 import { useGetCasinoDownlineProfitLossQuery, useGetPlDownlineQuery } from '@/store/api/reportsApi';
 import { formatNumberWithCommas, getProfitLossClass, getRoleBadge } from '@/utils';
 import { ChevronDown } from 'lucide-react';
@@ -116,7 +117,9 @@ const DownlineTree = ({ userId, mode }: { userId: string; mode?: string }) => {
             
             </div>
 
-            {isOpen && <DownlineTree userId={item.id} mode={mode} />}
+            <Collapse open={isOpen}>
+              <DownlineTree userId={item.id} mode={mode} />
+            </Collapse>
           </div>
         );
       })}

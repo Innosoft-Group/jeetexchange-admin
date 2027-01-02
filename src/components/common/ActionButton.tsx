@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { usePresence } from '@/hooks/usePresence';
 import { IoEllipsisVerticalCircleOutline } from 'react-icons/io5';
 
 export interface Option {
@@ -16,6 +17,7 @@ interface ActionButtonProps {
 }
 const ActionButton: React.FC<ActionButtonProps> = ({ options, id, openId, setOpenId }) => {
   const isOpen = openId === id;
+  const menu = usePresence(isOpen);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const toggleMenu = () => {
@@ -43,8 +45,10 @@ const ActionButton: React.FC<ActionButtonProps> = ({ options, id, openId, setOpe
     <div ref={containerRef} className="">
       <IoEllipsisVerticalCircleOutline className="w-6 h-6 cursor-pointer" onClick={toggleMenu} />
 
-      {isOpen && (
-        <div className="absolute z-50 right-2 w-48 bg-white rounded-lg shadow-md mt-0.5 border border-gray-200">
+      {menu.mounted && (
+        <div
+          className={`absolute z-50 right-2 w-48 bg-white rounded-lg shadow-md mt-0.5 border border-gray-200 ${menu.className}`}
+        >
           {options.map(({ label, icon, onClick, img }, idx) => (
             <div
               key={idx}

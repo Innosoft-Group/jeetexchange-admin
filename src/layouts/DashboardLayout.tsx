@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -22,6 +22,7 @@ import { STATUS_LOGOUT_MESSAGES } from '@/utils/constent';
 import { Modal } from '@/components/common/Modal';
 import { MfaSettingsModal } from '@/features/mfa/MfaSettingsModal';
 import { ChangePassword } from '@/components/common/ChangePassword';
+import { usePageTransition } from '@/hooks/usePageTransition';
 import { useRoleCheck } from '@/hooks/useRoleCheck';
 
 export function DashboardLayout() {
@@ -29,6 +30,8 @@ export function DashboardLayout() {
   const BLOCKED_STATUSES = ['inactive', 'suspended'];
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { pathname } = useLocation();
+  const pageRef = usePageTransition(pathname);
   const ismobile = window.innerWidth < 768;
   const [sidebarOpen, setSidebarOpen] = React.useState(!ismobile);
   const [mfaModalOpen, setMfaModalOpen] = useState(false);
@@ -162,7 +165,7 @@ export function DashboardLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 py-2 sm:py-6 bg-main-bg min-h-[calc(100dvh-65px)]">
+        <main ref={pageRef} className="flex-1 py-2 sm:py-6 bg-main-bg min-h-[calc(100dvh-65px)]">
           <Outlet />
         </main>
       </div>

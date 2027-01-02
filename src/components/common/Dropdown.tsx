@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { DateRangePicker } from './DateRangePicker';
+import { usePresence } from '@/hooks/usePresence';
 
 interface DateFilterProps {
   onFilterChange: (filter: string, startDate?: Date, endDate?: Date) => void;
@@ -21,6 +22,7 @@ const Dropdown: React.FC<DateFilterProps> = ({
   const [filter, setFilter] = useState(defaultValue ?? filterOptions[0] ?? 'All');
 
   const [open, setOpen] = useState(false);
+  const menu = usePresence(open);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -72,8 +74,10 @@ const Dropdown: React.FC<DateFilterProps> = ({
           </button>
         </div>
 
-        {open && (
-          <ul className="absolute z-20 mt-1 w-full bg-white border-green rounded-lg shadow-lg max-h-60 overflow-y-auto">
+        {menu.mounted && (
+          <ul
+            className={`absolute z-20 mt-1 w-full bg-white border-green rounded-lg shadow-lg max-h-60 overflow-y-auto ${menu.className}`}
+          >
             {filterOptions.map((opt) => (
               <li
                 key={opt}

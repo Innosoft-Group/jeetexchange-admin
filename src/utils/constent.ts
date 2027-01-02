@@ -106,7 +106,7 @@ export const paymentTabs = [
 export const tabList: TabItem[] = [
   { id: 'qr', label: 'UPI', img: `${imagekit}/Banker/wallet.svg` },
   { id: 'banks', label: 'Bank', img: `${imagekit}/Banker/bank.svg` },
-  { id: 'crypto', label: 'Crypto', img: `${imagekit}/Banker/crypto.svg` },
+  // { id: 'crypto', label: 'Crypto', img: `${imagekit}/Banker/crypto.svg` },
 ];
 
 export const dwTabs: TabItem[] = [

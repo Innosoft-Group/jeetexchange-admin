@@ -1,3 +1,5 @@
+import { getRowKeys, rowEnterStyle } from '@/utils/motion';
+import { Collapse } from '../ui/collapse';
 import { cn, formatNumberWithCommas, getProfitLossClass } from '@/utils';
 import { CellContext, ColumnDef, Row } from '@tanstack/react-table';
 import { ChevronDown } from 'lucide-react';
@@ -188,7 +190,13 @@ function MemberCard<TData>({
   );
   const isContent = drawerCols.length > 0 || actionCols.length > 0 || enableAccordion;
   return (
-    <div className={cn('border border-green3 rounded-xl overflow-hidden bg-muted', rowClassNames)}>
+    <div
+      className={cn(
+        'row-enter border border-green3 rounded-xl overflow-hidden bg-muted',
+        rowClassNames
+      )}
+      style={rowEnterStyle(rowIndex)}
+    >
       {/* ── Card face ── */}
       <div className="p-2">
         {/* Top row: username + status */}
@@ -273,8 +281,12 @@ function MemberCard<TData>({
       </div>
 
       {/* ── Accordion sub-row ── */}
-      {enableAccordion && renderSubRow && subRowOpen && (
-        <div className="border-t border-green3 p-2 bg-muted/50">{renderSubRow(row)}</div>
+      {enableAccordion && renderSubRow && (
+        <Collapse open={subRowOpen}>
+          <div className="border-t border-green3 p-2 bg-muted/50">
+            {subRowOpen ? renderSubRow(row) : null}
+          </div>
+        </Collapse>
       )}
 
       {/* ── Expandable drawer ── */}
@@ -352,6 +364,8 @@ export function MobileCard<TData>({
     return { pinned, drawer, actions, snoCol };
   }, [columns, pinnedKeys, actionKeys]);
 
+  const rowKeys = useMemo(() => getRowKeys(data ?? []), [data]);
+
   if (isLoading) {
     return (
       <div className="flex flex-col gap-2.5">
@@ -374,7 +388,7 @@ export function MobileCard<TData>({
       {total && totals && <TotalsCard columns={columns} totals={totals} />}
       {data.map((row, i) => (
         <MemberCard
-          key={i}
+          key={rowKeys[i]}
           row={row}
           rowIndex={i}
           pinnedCols={pinned}

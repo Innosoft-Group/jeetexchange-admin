@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/utils';
+import { usePresence } from '@/hooks/usePresence';
 
 export interface DateRange {
   from?: Date | undefined;
@@ -139,6 +140,7 @@ export function DateRangePicker({
   textColor = 'text-textcolor',
 }: DateRangePickerProps) {
   const [isOpen, setIsOpen] = React.useState(false);
+  const popup = usePresence(isOpen);
   const [fromInput, setFromInput] = React.useState<string>('');
   const [toInput, setToInput] = React.useState<string>('');
   const popupRef = React.useRef<HTMLDivElement>(null);
@@ -288,10 +290,13 @@ export function DateRangePicker({
       {hasError && <p className="text-sm text-red-500 mt-1">Start date cannot be after end date</p>}
 
       {/* POPUP */}
-      {isOpen && (
+      {popup.mounted && (
         <Card
           ref={popupRef}
-          className="absolute z-50 top-full mt-1 w-[95vw] max-w-[340px] sm:w-[340px] right-0"
+          className={cn(
+            'absolute z-50 top-full mt-1 w-[95vw] max-w-[340px] sm:w-[340px] right-0',
+            popup.className
+          )}
         >
           <CardContent className="space-y-4 p-3">
             {/* Quick Select */}

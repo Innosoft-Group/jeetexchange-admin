@@ -1,5 +1,6 @@
 import { CryptoNetworks } from '@/types';
 import { ChevronDown } from 'lucide-react';
+import { usePresence } from '@/hooks/usePresence';
 import { useState } from 'react';
 
 interface CryptoNetworkSelectProps {
@@ -11,6 +12,7 @@ const CryptoNetworkSelect = ({ value, onChange, data }: CryptoNetworkSelectProps
   const networkData = data ?? [];
 
   const [isOpen, setIsOpen] = useState(false);
+  const menu = usePresence(isOpen);
 
   return (
     <div className=" border-b border-gray-800">
@@ -50,8 +52,10 @@ const CryptoNetworkSelect = ({ value, onChange, data }: CryptoNetworkSelectProps
         </button>
 
         {/* Dropdown */}
-        {isOpen && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-700 rounded-lg shadow-xl z-50 overflow-hidden">
+        {menu.mounted && (
+          <div
+            className={`absolute top-full left-0 right-0 mt-2 bg-white border border-gray-700 rounded-lg shadow-xl z-50 overflow-hidden ${menu.className}`}
+          >
             {networkData.map((wallet) => {
               const active = value?.id === wallet.id;
 

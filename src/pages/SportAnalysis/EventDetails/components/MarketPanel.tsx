@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Runner } from '../../types';
+import { Collapse } from '@/components/ui/collapse';
 import { valueFormatter } from '@/utils';
 import { ladderDepthClass } from '../../components/oddsLadder';
 import MarketHeaderActions from '../../components/MarketHeaderActions';
@@ -55,44 +56,42 @@ const MarketPanel = ({ eventId, market }: MarketPanelProps) => {
         </div>
       </div>
 
-      {isExpanded && (
-        <>
-          <div className="flex items-center justify-between border-b border-[#D9D9D9] bg-white px-2 py-1">
-            <div className="flex flex-wrap gap-x-2 text-[10px] font-bold text-black/50">
-              <span>Min: {market.min ? valueFormatter.format(Number(market.min)) : '-'}</span>
-              <span>Max: {market.max ? valueFormatter.format(Number(market.max)) : '-'}</span>
-            </div>
-            <div className="flex items-center gap-0.5">
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={`back-label-${i}`}
-                  className={`w-[65px] rounded-t-[5px] text-center text-[10px] font-medium ${ladderDepthClass(3 - i)}`}
-                  style={i === 2 ? { backgroundColor: '#72BBEF' } : undefined}
-                >
-                  {i === 2 ? 'Back' : ''}
-                </span>
-              ))}
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={`lay-label-${i}`}
-                  className={`w-[65px] rounded-t-[5px] text-center text-[10px] font-medium ${ladderDepthClass(i + 1)}`}
-                  style={i === 0 ? { backgroundColor: '#FAA9BA' } : undefined}
-                >
-                  {i === 0 ? 'Lay' : ''}
-                </span>
-              ))}
-            </div>
+      <Collapse open={isExpanded}>
+        <div className="flex items-center justify-between border-b border-[#D9D9D9] bg-white px-2 py-1">
+          <div className="flex flex-wrap gap-x-2 text-[10px] font-bold text-black/50">
+            <span>Min: {market.min ? valueFormatter.format(Number(market.min)) : '-'}</span>
+            <span>Max: {market.max ? valueFormatter.format(Number(market.max)) : '-'}</span>
           </div>
+          <div className="flex items-center gap-0.5">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={`back-label-${i}`}
+                className={`w-[65px] rounded-t-[5px] text-center text-[10px] font-medium ${ladderDepthClass(3 - i)}`}
+                style={i === 2 ? { backgroundColor: '#72BBEF' } : undefined}
+              >
+                {i === 2 ? 'Back' : ''}
+              </span>
+            ))}
+            {[0, 1, 2].map((i) => (
+              <span
+                key={`lay-label-${i}`}
+                className={`w-[65px] rounded-t-[5px] text-center text-[10px] font-medium ${ladderDepthClass(i + 1)}`}
+                style={i === 0 ? { backgroundColor: '#FAA9BA' } : undefined}
+              >
+                {i === 0 ? 'Lay' : ''}
+              </span>
+            ))}
+          </div>
+        </div>
 
-          {runners.map((runner, idx) => (
-            <InnerMarketRow
-              key={runner.selectionId ?? idx}
-              runner={runner}
-              marketStatus={market.marketStatus}
-            />
-          ))}
-        </>
-      )}
+        {runners.map((runner, idx) => (
+          <InnerMarketRow
+            key={runner.selectionId ?? idx}
+            runner={runner}
+            marketStatus={market.marketStatus}
+          />
+        ))}
+      </Collapse>
     </div>
   );
 };

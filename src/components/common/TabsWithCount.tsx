@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useSlidingHighlight } from '@/hooks/useSlidingHighlight';
 
 export interface TabWithCountItem {
   id?: string | number;
@@ -28,9 +29,15 @@ export function TabsWithCount<T extends string | number>({
   ActivetabClassName = '',
   InActivetabClassName = '',
 }: TabsWithCountProps<T>) {
+  const { containerRef, highlightRef } = useSlidingHighlight(activeTab);
+  // The sliding highlight carries the background, so the button keeps only the other classes
+  const activeTextClass = ActivetabClassName.split(' ')
+    .filter((name) => !/^!?bg-/.test(name))
+    .join(' ');
+
   return (
     <div className="overflow-x-auto scrollbar-hide w-full">
-      <div className={`${className} min-w-full sm:min-w-max flex-nowrap`}>
+      <div ref={containerRef} className={`${className} min-w-full sm:min-w-max flex-nowrap`}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const count = tab.id != null ? (counts[tab.id] ?? 0) : 0;
@@ -47,11 +54,18 @@ export function TabsWithCount<T extends string | number>({
                 flex-shrink-0 flex-1 sm:flex-initial
                 ${
                   isActive
-                    ? `rounded-lg bg-btn-gradient font-semibold text-white shadow-md ${ActivetabClassName}`
+                    ? `relative z-10 isolate rounded-lg font-semibold text-white ${activeTextClass}`
                     : `rounded-lg text-gray-700 bg-light border border-black ${InActivetabClassName}`
                 }
               `}
             >
+              {isActive && (
+                <span
+                  ref={highlightRef}
+                  aria-hidden
+                  className={`absolute inset-0 -z-10 rounded-lg bg-btn-gradient shadow-md ${ActivetabClassName}`}
+                />
+              )}
               {showIcons && tab.icon && (
                 <span className="inline-flex items-center">{tab.icon}</span>
               )}

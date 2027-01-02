@@ -102,11 +102,15 @@ const AccordionItem = <T extends AccordionItemBase>({
       </button>
 
       <div
-        className={`overflow-hidden transition-all duration-300 ${
-          isOpen ? 'max-h-[1000px]' : 'max-h-0'
+        className={`grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-300 ${
+          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         }`}
       >
-        <div className={contentClassName}>{renderContent ? renderContent(item) : item.content}</div>
+        <div className="min-h-0 overflow-hidden">
+          <div className={contentClassName}>
+            {renderContent ? renderContent(item) : item.content}
+          </div>
+        </div>
       </div>
     </div>
   );

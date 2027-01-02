@@ -29,6 +29,7 @@ const SubmitButton: React.FC<LoadingButtonProps> = ({
         'bg-btn-gradient hover:opacity-90 text-[#072C50] font-semibold',
         {
           'opacity-60 cursor-not-allowed': isDisabled,
+          'active:scale-[0.97]': !isDisabled,
         }
       )}
     >

@@ -60,7 +60,7 @@ import {
   SportAnalysisEventDetails,
   DWRequest,
   ManageAccount,
-  CryptoConversion,
+  // CryptoConversion,
 } from '@/components/routes';
 import { useRoleCheck } from './hooks/useRoleCheck';
 import ProtectedAdminRoutes from './components/routes/ProtectedAdminRoutes';
@@ -249,7 +249,8 @@ export function App() {
             <Route element={<ModuleRoute moduleName="BankingManagement" />}>
               <Route path="/requests/:mode?/:type?" element={<DWRequest />} />
               <Route path="/manage-account/:type?" element={<ManageAccount />} />
-              <Route path="/crypto-conversion" element={<CryptoConversion />} />
+              {/* Crypto disabled - re-enable together with its sidebar items */}
+              {/* <Route path="/crypto-conversion" element={<CryptoConversion />} /> */}
             </Route>
             <Route
               path="/rolewise-account-statement"
